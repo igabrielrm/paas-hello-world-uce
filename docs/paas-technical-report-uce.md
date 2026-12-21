@@ -451,8 +451,8 @@ The following table contains exactly one public URL per platform, all marked `[P
 |---|---|---|
 | DigitalOcean App Platform | [PENDING] | Pending |
 | Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
-| Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.0.0`) |
-| Railway | https://paas-hello-world-uce-production.up.railway.app | Deployed (`04-railway/`, Node.js `v1.0.0`) |
+| Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.1.0`) |
+| Railway | https://paas-hello-world-uce-production.up.railway.app | Deployed (`04-railway/`, Node.js `v1.1.0`) |
 | Netlify | [PENDING] | Pending |
 | Heroku | [PENDING] | Pending (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |

@@ -2,7 +2,7 @@
 
 **Responsible:** Brayann Rodrigo Sango Pilapaña  
 **Platform:** Railway  
-**Status:** Deployed (`v1.0.0`)  
+**Status:** Deployed (`v1.1.0`)  
 **Public URL:** https://paas-hello-world-uce-production.up.railway.app
 
 ## Goal

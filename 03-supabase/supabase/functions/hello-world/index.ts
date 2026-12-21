@@ -22,7 +22,7 @@ const APP_CONFIG = {
     "Fernando Santiago Lincango Callatasig",
   ],
   platform: "Supabase",
-  version: "v1.0.0",
+  version: "v1.1.0",
   lastUpdated: "December 21, 2026",
 };
 

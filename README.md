@@ -31,8 +31,8 @@ Research, analyze, compare, and apply different cloud Platform as a Service (Paa
 |-----|--------|--------------------|-------------------|-----------------|--------|
 | 1 | `01-digitalocean/` | Sebastián Ismael Escuntar Magno | [PENDING] | Manual / GitHub-connected (auto/manual, per platform) | Pending |
 | 2 | `02-vercel/` | Ioshua Gabriel Rosero Montaño | [PENDING] | Automatic (GitHub, `main` / Production) | Ready for deployment |
-| 3 | `03-supabase/` | Brayann Rodrigo Sango Pilapaña | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Manual (Edge Function deploy) | Deployed (v1.0.0) |
-| 4 | `04-railway/` | Brayann Rodrigo Sango Pilapaña | https://paas-hello-world-uce-production.up.railway.app | Automatic (GitHub, `main`) | Deployed (v1.0.0) |
+| 3 | `03-supabase/` | Brayann Rodrigo Sango Pilapaña | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Manual (Edge Function deploy) | Deployed (v1.1.0) |
+| 4 | `04-railway/` | Brayann Rodrigo Sango Pilapaña | https://paas-hello-world-uce-production.up.railway.app | Automatic (GitHub, `main`) | Deployed (v1.1.0) |
 | 5 | `05-netlify/` | Jhostin Anderson Molina Panchi | [PENDING] | Automatic (GitHub, `main` / Production) | Pending |
 | 6 | `06-heroku/` | Jhostin Anderson Molina Panchi | [PENDING] | Manual/CLI (`git subtree push`, paid plan) | Pending |
 | 7 | `07-aws-elastic-beanstalk/` | Ioshua Gabriel Rosero Montaño | [PENDING] | Automatic (GitHub Actions, `main` / single EB environment) | Ready for deployment |
