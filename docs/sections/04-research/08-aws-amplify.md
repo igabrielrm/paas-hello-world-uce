@@ -1,7 +1,7 @@
 ### 4.8 AWS Amplify
 
 **Responsible member:** Fernando Santiago Lincango Callatasig  
-**Status:** App ready (`08-aws-amplify/`, `v1.0.0`) — awaiting Amplify Hosting connection to monorepo (`appRoot: 08-aws-amplify`) and screenshot capture
+**Status:** Deployed (`v1.1.0`) — https://paas-hello-world-uce.amplify.app
 
 #### What is it?
 
@@ -43,7 +43,8 @@ The following 12 steps document the monorepo subfolder deployment of `08-aws-amp
 2. **Creation of a project (Amplify app):** Choose **Host web app** (or **Create new app** → **Deploy an app**), selecting **GitHub** as the repository provider rather than the default starter template.
    - *Note:* Creating the account and launching Amplify's built-in "frontend" starter button deploys the default `suggested-starter-postcard` demo app, not the group's Hello World repository. Connecting the GitHub monorepo replaces that with the required 8-field app.
 3. **Repository configuration on GitHub:** Confirm that the monorepo `igabrielrm/paas-hello-world-uce` contains the clean static application under `08-aws-amplify/` (`index.html`, `styles.css`, `config.js`, `app.js`, and `amplify.yml`) on the `main` branch.
-4. **Linking the repository to the platform:** Authorize AWS Amplify to access GitHub, select the repository `igabrielrm/paas-hello-world-uce`, and select the single Production branch `main`.
+4. **Linking the repository to the platform:** Authorize AWS Amplify to access GitHub, select the repository and the single Production branch `main`.
+   - *Monorepo fork note:* Because GitHub restricts GitHub App repository installation to the repository owner, Amplify was linked to the synced personal fork `Santy4lv/paas-hello-world-uce` (`main`), while all commits and documentation remain in the group's primary repository `igabrielrm/paas-hello-world-uce`.
 5. **Runtime environment configuration:** Because `08-aws-amplify/` is a pure static HTML/CSS/JS site with zero dependencies and no Node.js build step required, select **My app is a monorepo** and set the **App root** directory to `08-aws-amplify`. Amplify automatically assigns `AMPLIFY_MONOREPO_APP_ROOT=08-aws-amplify`.
 6. **Configuration of dependencies and environment variables:** No external npm packages and no secret environment variables are required. Verify that `AMPLIFY_MONOREPO_APP_ROOT` equals `08-aws-amplify` under **Hosting → Environment variables**. Do not store credentials or API keys in the repository.
 7. **Build process configuration (`amplify.yml`):** Use the monorepo build specification defining `appRoot: 08-aws-amplify`, a minimal no-op build phase, and `baseDirectory: .` exporting `index.html`, `styles.css`, `config.js`, and `app.js`.

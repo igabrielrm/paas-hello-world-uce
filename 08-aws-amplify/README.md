@@ -2,7 +2,7 @@
 
 **Responsible:** Fernando Santiago Lincango Callatasig  
 **Platform:** AWS Amplify  
-**Status:** Clean static app ready (`v1.0.0`) — awaiting Amplify Console monorepo connection (`appRoot: 08-aws-amplify`)
+**Status:** Deployed (`v1.1.0`) — https://paas-hello-world-uce.amplify.app
 
 ## Goal
 Deploy a minimal "Hello World" application that displays the 8 mandatory fields (see `../shared/group-data.json`) using a **single Production environment**.

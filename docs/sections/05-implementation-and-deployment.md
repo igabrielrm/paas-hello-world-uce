@@ -13,7 +13,7 @@ The following table contains exactly one public URL per platform, all marked `[P
 | Netlify | [PENDING] | Pending |
 | Heroku | [PENDING] | Pending (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |
-| AWS Amplify | [PENDING] | Ready for monorepo connection (`08-aws-amplify/`, `v1.0.0`) |
+| AWS Amplify | https://paas-hello-world-uce.amplify.app | Deployed (`08-aws-amplify/`, static `v1.1.0`) |
 
 ### 5.2 Monorepo Strategy
 
