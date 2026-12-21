@@ -9,6 +9,6 @@
 7. [TO COMPLETE: Sebastián Ismael Escuntar Magno — conclusion for DigitalOcean App Platform.]
 8. **Supabase & Railway (Brayann Rodrigo Sango Pilapaña):** Supabase demonstrates how a BaaS platform can expose a public HTTP "Hello World" through Deno-based Edge Functions without provisioning servers, though it is best suited as a managed database/auth/function complement rather than a primary monolith host. Railway provides a fast, container-based PaaS workflow with native monorepo `Root Directory` support, automatic GitHub builds, and managed databases, making it well suited for long-running Node.js or Spring Boot backend services.
 9. [TO COMPLETE: Jhostin Anderson Molina Panchi — conclusions for Netlify and Heroku.]
-10. [TO COMPLETE: Fernando Santiago Lincango Callatasig — conclusion for AWS Amplify.]
+10. **AWS Amplify (Fernando Santiago Lincango Callatasig):** AWS Amplify simplifies static and SSR frontend hosting inside the AWS ecosystem through native GitHub CI/CD, global CloudFront CDN delivery, managed HTTPS, and monorepo subfolder deployment via `appRoot` (`08-aws-amplify/`). It is a strong alternative for hosting the course project's frontend within AWS, while long-running Java/Spring Boot backends remain better suited for Elastic Beanstalk or EC2.
 
 All conclusions must be reconciled with the final comparative matrix and the verified public URLs before submission.

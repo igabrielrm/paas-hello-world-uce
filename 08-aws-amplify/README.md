@@ -2,10 +2,17 @@
 
 **Responsible:** Fernando Santiago Lincango Callatasig  
 **Platform:** AWS Amplify  
-**Status:** Pending (to be completed by the responsible member)
+**Status:** Clean static app ready (`v1.0.0`) — awaiting Amplify Console monorepo connection (`appRoot: 08-aws-amplify`)
 
 ## Goal
 Deploy a minimal "Hello World" application that displays the 8 mandatory fields (see `../shared/group-data.json`) using a **single Production environment**.
+
+## Files in this folder
+- `index.html` — Static HTML with all 8 mandatory fields as fallback text
+- `config.js` — Single editable source of truth (`version: "v1.0.0"` → `"v1.1.0"`)
+- `app.js` — Syncs the DOM with `APP_CONFIG`
+- `styles.css` — Dark theme with AWS Amplify amber accents
+- `amplify.yml` — Monorepo build specification (`appRoot: 08-aws-amplify`)
 
 ## Monorepo subfolder deployment (AWS Amplify)
 1. Create an AWS account and open AWS Amplify Hosting.

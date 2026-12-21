@@ -13,7 +13,7 @@ The following table contains exactly one public URL per platform, all marked `[P
 | Netlify | [PENDING] | Pending |
 | Heroku | [PENDING] | Pending (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |
-| AWS Amplify | [PENDING] | Pending |
+| AWS Amplify | [PENDING] | Ready for monorepo connection (`08-aws-amplify/`, `v1.0.0`) |
 
 ### 5.2 Monorepo Strategy
 
@@ -38,6 +38,10 @@ Minimal HTTP Edge Function (`supabase/functions/hello-world/index.ts`) running o
 #### Railway (`04-railway/`)
 
 Pure Node.js HTTP server (`server.js`) using only built-in `node:http`, `node:fs`, and `node:path` modules, matching the zero-dependency architecture of `07-aws-elastic-beanstalk/`. `app-config.json` is the single editable source of truth for the 8 mandatory fields. The server binds to `0.0.0.0` and `process.env.PORT` and exposes `GET /`, `GET /styles.css`, `GET /health`, and `GET /api/info`. Deployment uses **Root Directory = `04-railway`** on `main` in a single Production environment.
+
+#### AWS Amplify (`08-aws-amplify/`)
+
+Pure static site with zero dependencies and no build step, mirroring the minimal architecture of `02-vercel/`. `index.html` contains all 8 mandatory fields as static fallback text. `config.js` is the single editable source of truth (`version: "v1.0.0"`), `app.js` synchronizes the DOM, and `styles.css` provides a dark theme with AWS amber accents. `amplify.yml` documents the monorepo build specification with `appRoot: 08-aws-amplify`. Deployment connects GitHub (`main`, single Production environment) with `AMPLIFY_MONOREPO_APP_ROOT=08-aws-amplify`.
 
 ### 5.4 Special Platform Notes
 

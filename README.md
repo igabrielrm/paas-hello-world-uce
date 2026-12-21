@@ -36,7 +36,7 @@ Research, analyze, compare, and apply different cloud Platform as a Service (Paa
 | 5 | `05-netlify/` | Jhostin Anderson Molina Panchi | [PENDING] | Automatic (GitHub, `main` / Production) | Pending |
 | 6 | `06-heroku/` | Jhostin Anderson Molina Panchi | [PENDING] | Manual/CLI (`git subtree push`, paid plan) | Pending |
 | 7 | `07-aws-elastic-beanstalk/` | Ioshua Gabriel Rosero Montaño | [PENDING] | Automatic (GitHub Actions, `main` / single EB environment) | Ready for deployment |
-| 8 | `08-aws-amplify/` | Fernando Santiago Lincango Callatasig | [PENDING] | Automatic (GitHub, `main`) | Pending |
+| 8 | `08-aws-amplify/` | Fernando Santiago Lincango Callatasig | [PENDING] | Automatic (GitHub, `main`) | Ready for monorepo connection |
 
 > **Note:** Only one single deployment environment per platform is used (`main` / Production). No QA/Preview branches or dual-environment setup is used for this group delivery.
 

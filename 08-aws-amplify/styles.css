@@ -1,0 +1,261 @@
+:root {
+  --bg: #0f1117;
+  --bg-soft: #161922;
+  --card: #171b24;
+  --card-border: #2a3140;
+  --text: #eef1f7;
+  --muted: #a6b0c3;
+  --accent: #ff9900;
+  --accent-strong: #ffb84d;
+  --pill-bg: #202533;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --radius: 16px;
+  --max: 1040px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(255, 153, 0, 0.14), transparent 60%),
+    radial-gradient(700px 420px at 90% 0%, rgba(255, 184, 77, 0.1), transparent 60%),
+    linear-gradient(180deg, #0f1117 0%, #0b0d12 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 48px 20px 40px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)), var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 40px 32px 32px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+  background: rgba(255, 153, 0, 0.12);
+  border: 1px solid rgba(255, 153, 0, 0.34);
+  border-radius: 999px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f7f9fc;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.subtitle code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--accent-strong);
+}
+
+.meta-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.meta-pill {
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  background: var(--pill-bg);
+  border: 1px solid #2b3245;
+  border-radius: 10px;
+}
+
+.meta-pill strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.grid .card {
+  padding: 28px 28px 24px;
+}
+
+.card-title {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f2f5fa;
+  letter-spacing: 0.01em;
+}
+
+.muted {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.details {
+  margin: 0;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #232a3a;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-row:first-of-type {
+  padding-top: 0;
+}
+
+dt {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #a0abbf;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+dd {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.members {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text);
+}
+
+.members li {
+  padding: 10px 0 10px 6px;
+  border-bottom: 1px solid #232a3a;
+  font-size: 0.96rem;
+}
+
+.members li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.members li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 28px;
+  padding: 10px 4px;
+  text-align: center;
+  color: #8f9bb0;
+  font-size: 0.84rem;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer-note {
+  color: #7c889d;
+}
+
+.footer code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82em;
+  color: #d4dce8;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 28px 14px 28px;
+  }
+
+  .hero {
+    padding: 28px 20px 24px;
+  }
+
+  .grid .card {
+    padding: 22px 18px;
+  }
+
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

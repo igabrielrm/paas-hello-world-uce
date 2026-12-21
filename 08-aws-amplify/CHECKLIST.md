@@ -1,14 +1,14 @@
 # Checklist — 08 AWS Amplify
 
 ## 8 mandatory fields (must be visible in English)
-- [ ] Message: `Hello World!`
-- [ ] `Central University of Ecuador (Universidad Central del Ecuador)`
-- [ ] `Degree in Information Systems Engineering`
-- [ ] `Subject: Web Programming`
+- [x] Message: `Hello World!`
+- [x] `Central University of Ecuador (Universidad Central del Ecuador)`
+- [x] `Degree in Information Systems Engineering`
+- [x] `Subject: Web Programming`
 - [x] Group 5 (confirmed group identifier)
-- [ ] Full names of all 5 members
-- [ ] Exact platform name: `AWS Amplify`
-- [ ] Application version: `v1.0.0` (editable in one line to `v1.1.0`)
+- [x] Full names of all 5 members
+- [x] Exact platform name: `AWS Amplify`
+- [x] Application version: `v1.0.0` (editable in one line to `v1.1.0` in `config.js`)
 
 > Canonical reference: `../shared/group-data.json`
 

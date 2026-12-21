@@ -62,8 +62,16 @@ Reference style: APA 7th edition. Official technical documentation is prioritize
 
 [TO COMPLETE: Jhostin Anderson Molina Panchi — add APA 7 references from official Heroku documentation. A paid Heroku plan is used.]
 
-### AWS Amplify
+### AWS Amplify (completed)
 
-[TO COMPLETE: Fernando Santiago Lincango Callatasig — add APA 7 references from official AWS Amplify documentation.]
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS Amplify pricing</em>. Retrieved December 21, 2026, from https://aws.amazon.com/amplify/pricing/</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>Deploying a monorepo — AWS Amplify Hosting</em>. Retrieved December 21, 2026, from https://docs.aws.amazon.com/amplify/latest/userguide/monorepo-configuration.html</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>Neiman Marcus case study — AWS Amplify</em>. Retrieved December 21, 2026, from https://aws.amazon.com/solutions/case-studies/neiman-marcus/</p>
+
+<p class="apa-ref">Amazon Web Services. (2022, September 21). <em>Amazon Music unifies music queuing at scale using AWS AppSync and AWS Amplify</em>. AWS Front-End Web &amp; Mobile Blog. Retrieved December 21, 2026, from https://aws.amazon.com/blogs/mobile/amazon-music-unifies-music-queuing-at-scale-using-aws-appsync-and-aws-amplify/</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS solutions case studies</em>. Retrieved December 21, 2026, from https://aws.amazon.com/solutions/case-studies/</p>
 
 [VERIFY OFFICIAL SOURCE/DATA: confirm URLs, page titles, and retrieval dates for all references before final submission.]
