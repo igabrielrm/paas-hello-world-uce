@@ -26,9 +26,15 @@ Reference style: APA 7th edition. Official technical documentation is prioritize
 
 <p class="apa-ref">Amazon Web Services. (n.d.). <em>Configuring HTTPS for your Elastic Beanstalk environment</em>. Retrieved December 21, 2026, from https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https.html</p>
 
-### DigitalOcean App Platform
+### DigitalOcean App Platform (completed)
 
-[TO COMPLETE: Sebastián Ismael Escuntar Magno — add APA 7 references from official DigitalOcean documentation.]
+<p class="apa-ref">DigitalOcean. (n.d.). <em>App Platform overview</em>. Retrieved December 21, 2026, from https://docs.digitalocean.com/products/app-platform/</p>
+
+<p class="apa-ref">DigitalOcean. (n.d.). <em>App Platform pricing</em>. Retrieved December 21, 2026, from https://www.digitalocean.com/pricing/app-platform</p>
+
+<p class="apa-ref">DigitalOcean. (n.d.). <em>How to manage source directories in monorepos</em>. Retrieved December 21, 2026, from https://docs.digitalocean.com/products/app-platform/how-to/manage-source-directories/</p>
+
+<p class="apa-ref">DigitalOcean. (n.d.). <em>Customer stories — DigitalOcean</em>. Retrieved December 21, 2026, from https://www.digitalocean.com/customers</p>
 
 ### Supabase (completed)
 

@@ -6,7 +6,7 @@ The following table contains exactly one public URL per platform, all marked `[P
 
 | Platform | Public URL of "Hello World" | Deployment Status |
 |---|---|---|
-| DigitalOcean App Platform | [PENDING] | Pending |
+| DigitalOcean App Platform | [PENDING] | Ready for deployment (`01-digitalocean/`, static `v1.0.0`) |
 | Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
 | Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.1.0`) |
 | Railway | https://paas-hello-world-uce-production.up.railway.app | Deployed (`04-railway/`, Node.js `v1.1.0`) |
@@ -21,7 +21,11 @@ The repository `paas-hello-world-uce/` is organized so that each platform deploy
 
 All eight implementations use a single deployment environment (`main` / Production). No QA/Preview branches or dual-environment configuration are used in this group delivery.
 
-### 5.3 Technical Overview of the Two Clean Applications
+### 5.3 Technical Overview of the Clean Applications
+
+#### DigitalOcean App Platform (`01-digitalocean/`)
+
+Pure static site with zero dependencies and no build step, mirroring the minimal architecture of `02-vercel/` and `08-aws-amplify/`. `index.html` contains all 8 mandatory fields as static fallback text. `config.js` is the single editable source of truth (`version: "v1.0.0"`), `app.js` synchronizes the DOM, and `styles.css` provides a dark theme with DigitalOcean blue accents (`#0080ff`). Deployment connects GitHub (`main`, single Production environment) with **Source Directory = `01-digitalocean`** on the Starter Static Site tier (`$0/month`).
 
 #### Vercel (`02-vercel/`)
 

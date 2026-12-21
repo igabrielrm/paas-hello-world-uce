@@ -113,36 +113,58 @@ The following table adapts the operational responsibility comparison from the gr
 ### 4.1 DigitalOcean App Platform
 
 **Responsible member:** Sebastián Ismael Escuntar Magno  
-**Status:** [TO COMPLETE: Sebastián Ismael Escuntar Magno]
+**Application in this monorepo:** `01-digitalocean/` (clean static site, zero dependencies, no build step)
 
 #### What is it?
 
-[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+DigitalOcean App Platform is a fully managed Platform as a Service (PaaS) offering from DigitalOcean designed to build, deploy, and scale web applications, APIs, static sites, and background workers directly from source repositories or container registries without manual server provisioning. Its main features include Git-driven CI/CD, automatic TLS/HTTPS certificates, a built-in global CDN for static assets, managed environment variables, horizontal and vertical scaling, and native integration with DigitalOcean Managed Databases.
+
+- **Cloud service model:** Fully managed PaaS (with static site CDN hosting and containerized services/workers).
+- **Supported languages/frameworks:** Node.js, Python, Go, PHP, Ruby, .NET, static HTML/CSS/JS, frontend frameworks (React, Next.js, Vue, Astro), and custom Dockerfiles / container images.
+- **Core services:** Git-based builds (`buildpacks` and Dockerfile), static site hosting with global CDN, web services, background workers, scheduled jobs, automatic SSL/HTTPS, environment variables/secrets, and Managed Databases integration (PostgreSQL, MySQL, Redis, MongoDB).
+- **Official documentation:** See Section 11 (DigitalOcean App Platform sources).
 
 #### How does it work?
 
-[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+DigitalOcean App Platform connects to a GitHub, GitLab, or Bitbucket repository (or a container registry such as DOCR/Docker Hub). On every push to the configured branch (`main` in this single-environment delivery), App Platform clones the repository into `/workspace`, scopes the component to its configured **Source Directory** (`01-digitalocean` in this monorepo), detects or runs the configured build strategy, and publishes the resulting static assets to DigitalOcean's global CDN or runs containers behind managed load balancers with automatic HTTPS.
+
+The platform abstracts virtual machines, operating system patching, reverse proxies, TLS certificates, and deployment rollouts. The developer manages application code, component specifications (`app.yaml` or UI settings), and environment variables.
+
+- **Infrastructure management:** Fully managed by DigitalOcean; no Droplets or OS administration required by the developer.
+- **Scalability:** Global edge CDN for static sites; vertical instance sizing (CPU/RAM) and horizontal container replicas for paid Web Services and Workers.
+- **Git integration / CI/CD:** Native GitHub integration with automatic deployment on push to `main` (`deploy_on_push: true`).
+- **Environment variables:** Managed in the App Platform console or App Spec per component; none are required for `01-digitalocean/`.
+- **Security:** Automatic Let's Encrypt HTTPS/TLS, DDoS protection at the edge, isolated build/runtime environments, encrypted environment secrets, and no secrets committed to the repository.
+- **Plans and costs:**
+  - **Free / Starter (Static Sites):** `$0/month` for up to 3 static-site-only apps, including 1 GiB outbound transfer per app/month (`$0.02/GiB` overage), HTTPS, and global CDN. Account verification requires a valid payment method.
+  - **Paid plans:** Additional static apps cost `$3/month`; dynamic Web Services, Workers, and Jobs start at `$5/month` (512 MB RAM, 1 Shared vCPU, 50 GB bandwidth), with Managed Databases starting around `$7–$15/month`.
+- **Advantages:** Simple Git-to-production workflow, `$0/month` tier for static sites, clear monorepo `Source Directory` support, predictable container pricing, and easy integration with DigitalOcean Managed Databases.
+- **Disadvantages:** Free tier applies exclusively to static sites (no free backend containers); requires payment method verification on signup; less granular OS-level control than Droplets or Kubernetes (DOKS).
 
 #### Who uses this platform?
 
-[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+DigitalOcean App Platform is widely used by startups, small-to-medium businesses (SMBs), SaaS teams, and independent developers who want predictable pricing and minimal DevOps overhead. It fits business web portals, API backends, rapid academic prototypes, and multi-component production applications.
+
+- **Documented real use cases:**
+  1. **Adeva:** Global developer talent network that migrated to DigitalOcean App Platform to automate deployments directly from GitHub and reduce infrastructure management overhead and cloud costs (DigitalOcean Customer Stories).
+  2. **Tabya:** European construction-tech SaaS company that transitioned from self-hosted infrastructure to App Platform and DigitalOcean Managed Databases to accelerate feature delivery and ensure high availability (DigitalOcean Customer Stories).
+  3. **Payload:** Developer-first headless CMS and application framework that uses App Platform with Dockerfile/API-driven deployments to streamline infrastructure maintenance (DigitalOcean Customer Stories).
+- **Applicability:** Ideal for hosting static frontends (`$0/month`) or containerized backend APIs (`$5/month+`) in business, academic, and production environments without managing servers directly.
 
 #### How is deployment carried out?
 
-[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots.]
-
-1. Creating and setting up an account.
-2. Creation of a project.
-3. Repository configuration on GitHub.
-4. Linking the repository to the platform.
-5. Runtime environment configuration.
-6. Configuration of dependencies and environment variables.
-7. Build process configuration.
-8. Execution of the deployment process.
-9. Retrieving the public URL.
-10. Verification of the application's operation.
-11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
-12. Viewing execution logs.
+1. **Creating and setting up an account:** Register or sign in at `https://cloud.digitalocean.com/` and complete payment-method verification (required even for the `$0/month` static site tier).
+2. **Creation of a project:** Select an existing project or create a new project in the DigitalOcean Control Panel, then open **App Platform → Create App**.
+3. **Repository configuration on GitHub:** Ensure `igabrielrm/paas-hello-world-uce` has the clean `01-digitalocean/` folder on the `main` branch with `index.html` at its root.
+4. **Linking the repository to the platform:** Choose **GitHub** as the source provider, authorize the repository, select branch `main`, and set **Source Directory** to `01-digitalocean`.
+5. **Runtime environment configuration:** Confirm the resource type is **Static Site** (Starter `$0.00/mo`) so no paid container is provisioned.
+6. **Configuration of dependencies and environment variables:** No external dependencies or environment variables are required for the zero-dependency static site (`01-digitalocean/`).
+7. **Build process configuration:** Leave **Build Command** and **Run Command** empty (pure static HTML/CSS/JS served directly from `01-digitalocean/`).
+8. **Execution of the deployment process:** Review the summary (`$0.00/month`) and click **Create Resources** to start the initial Production deployment from `main`.
+9. **Retrieving the public URL:** Once the status becomes **Active / Live**, copy the generated `https://*.ondigitalocean.app` URL from the **Overview** tab.
+10. **Verification of the application's operation:** Open the public URL in a browser and confirm `Hello World!`, all 8 mandatory fields, and `v1.0.0`.
+11. **Application update through a source code change (`v1.0.0` → `v1.1.0`):** Update `version` in `01-digitalocean/config.js` (and fallback text in `01-digitalocean/index.html`) from `v1.0.0` to `v1.1.0`, commit with your Git author, and push to `main` to trigger automatic redeployment.
+12. **Viewing execution logs:** Open the **Activity** and **Build Logs / Runtime Logs** tabs in App Platform to verify the successful redeployment and capture the 5 combined screenshots for Section 6.
 
 ### 4.2 Vercel
 
@@ -515,7 +537,7 @@ The following table contains exactly one public URL per platform, all marked `[P
 
 | Platform | Public URL of "Hello World" | Deployment Status |
 |---|---|---|
-| DigitalOcean App Platform | [PENDING] | Pending |
+| DigitalOcean App Platform | [PENDING] | Ready for deployment (`01-digitalocean/`, static `v1.0.0`) |
 | Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
 | Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.1.0`) |
 | Railway | https://paas-hello-world-uce-production.up.railway.app | Deployed (`04-railway/`, Node.js `v1.1.0`) |
@@ -530,7 +552,11 @@ The repository `paas-hello-world-uce/` is organized so that each platform deploy
 
 All eight implementations use a single deployment environment (`main` / Production). No QA/Preview branches or dual-environment configuration are used in this group delivery.
 
-### 5.3 Technical Overview of the Two Clean Applications
+### 5.3 Technical Overview of the Clean Applications
+
+#### DigitalOcean App Platform (`01-digitalocean/`)
+
+Pure static site with zero dependencies and no build step, mirroring the minimal architecture of `02-vercel/` and `08-aws-amplify/`. `index.html` contains all 8 mandatory fields as static fallback text. `config.js` is the single editable source of truth (`version: "v1.0.0"`), `app.js` synchronizes the DOM, and `styles.css` provides a dark theme with DigitalOcean blue accents (`#0080ff`). Deployment connects GitHub (`main`, single Production environment) with **Source Directory = `01-digitalocean`** on the Starter Static Site tier (`$0/month`).
 
 #### Vercel (`02-vercel/`)
 
@@ -618,24 +644,24 @@ The matrix uses the exact 18 criteria required by the assignment. Vercel and AWS
 
 | No. | Criterion | DigitalOcean App Platform | Vercel | Supabase | Railway | Netlify | Heroku | AWS Elastic Beanstalk | AWS Amplify |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Cloud service model | [TO COMPLETE] | PaaS / Frontend Cloud with serverless functions | BaaS (Managed Postgres) with Serverless Edge Functions | Container-based PaaS with managed databases | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | PaaS / Full-Stack & Frontend Cloud on AWS managed services |
-| 2 | Supported programming languages | [TO COMPLETE] | JS/TS primary; static HTML/CSS/JS; framework builds | TypeScript, JavaScript (Deno Edge Functions); SQL/PLpgSQL | Node.js, Python, Java, Go, Rust, Ruby, PHP, Docker | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | JS/TS (primary), static HTML/CSS/JS, Swift, Kotlin, Dart (Flutter) |
-| 3 | Supported frameworks | [TO COMPLETE] | Next.js, React, Astro, Angular, Vue, Svelte, static sites | Deno runtime (Edge Functions); SDKs for React, Next.js, Vue, Flutter | Framework-agnostic (Express, Spring Boot, FastAPI, Next.js, Docker) | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | React, Next.js, Vue, Nuxt, Angular, Svelte, Astro, static sites, React Native |
-| 4 | Availability and limitations of the free plan | [TO COMPLETE] | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | Free tier: 500K Edge Function invocations/mo, 500 MB DB; pauses after 7 days idle | Free tier: $5/mo usage credit, 1 project, up to 3 services; sleeps when idle | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | Free tier (12 mo): 1,000 build min/mo, 5 GB storage, 15 GB served, 500K SSR req |
-| 5 | Implementation costs | [TO COMPLETE] | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | $0 Free; Pro $25/mo (2M invocations, $2/1M extra) | $0 Free ($5 credit); Hobby $5/mo ($5 credit); Pro $20/mo + usage | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | Pay-as-you-go after free tier (~$0.01/build min, $0.15/GB served, $0.023/GB-mo storage) |
-| 6 | Integration with GitHub | [TO COMPLETE] | Native import and push-to-deploy from `main` | GitHub Actions CLI deploy (`supabase functions deploy`) & branching (Pro) | Native GitHub integration with `Root Directory` monorepo support | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | Native GitHub integration with `appRoot` monorepo support |
-| 7 | CI/CD support | [TO COMPLETE] | Native Git-driven deployments | CLI deploy or GitHub Actions (`supabase/setup-cli`) | Native automatic build and deploy on push to `main` | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | Native Git-driven builds via `amplify.yml` (Provision, Build, Deploy, Verify) |
-| 8 | Easy setup and deployment | [TO COMPLETE] | Very high (Root Directory + Deploy) | High (CLI login, link, `supabase functions deploy`) | Very high (import repo, set Root Directory, generate domain) | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | High (GitHub connect + `appRoot: 08-aws-amplify` + `amplify.yml`) |
-| 9 | Frontend application compatibility | [TO COMPLETE] | Excellent (static/CDN/frameworks) | Limited (primarily BaaS; Edge Functions can return HTML/JSON) | Good (serves Node/static/Next.js, though backend-focused) | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | Excellent (static SPAs, SSR frameworks, global CloudFront CDN) |
-| 10 | Backend application support | [TO COMPLETE] | Serverless functions; not long-running servers | Serverless Edge Functions (Deno) + Postgres/Auth/Storage; no long-running JVM | Excellent (long-running Node.js, Spring Boot, Python, Docker) | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | Serverless via Amplify Backend (AppSync, Lambda, Cognito); not for long-running JVM |
-| 11 | Database support | [TO COMPLETE] | Managed integrations; not VM-hosted DB | Native managed PostgreSQL (with `pgvector`, RLS, backups) | Built-in managed PostgreSQL, MySQL, Redis, MongoDB + volumes | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | Integrated DynamoDB (via AppSync/Gen 2) and optional RDS/Postgres |
-| 12 | Scalability | [TO COMPLETE] | Edge CDN + on-demand serverless/Fluid Compute | Auto-scaling Edge Functions; vertical DB compute scaling | Vertical CPU/RAM scaling + horizontal replicas | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | Global CloudFront CDN auto-scaling + managed serverless SSR compute |
-| 13 | Deployment environment configuration | [TO COMPLETE] | Single Production environment from `main` | Single Production project/function (`hello-world`) | Single Production environment from `main` (`04-railway`) | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | Single Production environment from `main` (`AMPLIFY_MONOREPO_APP_ROOT=08-aws-amplify`) |
-| 14 | Security | [TO COMPLETE] | HTTPS, isolated builds, headers, no secrets in repo | HTTPS, PostgreSQL RLS, JWT verification on functions, encrypted secrets | HTTPS/TLS proxy, isolated containers, private networking, usage caps | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | Managed HTTPS/TLS, IAM roles, Cognito auth, env vars in console, custom headers |
-| 15 | Log monitoring and visualization | [TO COMPLETE] | Deployment/build/runtime logs in dashboard | Edge Function Logs Explorer & `supabase functions logs` CLI | Real-time build, deploy, and HTTP runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | Amplify Console build/deploy logs (Provision, Build, Deploy, Verify) + CloudWatch |
-| 16 | Advantages and disadvantages | [TO COMPLETE] | Fast delivery and low operations; reduced low-level control | Instant Postgres + Edge Functions; not for long-running monoliths | Simple monorepo backend + DBs; Free tier sleeps on idle | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | Easy Git/CDN/AWS ecosystem integration; AWS billing complexity & no long-running JVM |
-| 17 | Technical limitations | [TO COMPLETE] | No custom Docker/long-running server as primary model | 150s–400s wall-clock / 2s CPU limit per Edge Function; Free pauses 7d | Free tier 0.5 GB RAM / 1 vCPU cap and idle sleep | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | Free tier expires after 12 mo; metered bandwidth/builds; requires `appRoot` alignment |
-| 18 | Applicability to the final project of the course | [TO COMPLETE] | Strong for frontend (S3 frontend alternative currently used); backend fit limited | Complementary BaaS (Postgres/Storage/Edge Functions); not primary JVM host | Strong for backend services (Spring Boot/Node) and managed DBs | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | Strong for AWS-hosted frontend (CloudFront/CDN) alongside EB/EC2 backend |
+| 1 | Cloud service model | PaaS (managed static hosting CDN & containerized services) | PaaS / Frontend Cloud with serverless functions | BaaS (Managed Postgres) with Serverless Edge Functions | Container-based PaaS with managed databases | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | PaaS / Full-Stack & Frontend Cloud on AWS managed services |
+| 2 | Supported programming languages | Node.js, Python, Go, PHP, Ruby, .NET, static HTML/CSS/JS, Docker | JS/TS primary; static HTML/CSS/JS; framework builds | TypeScript, JavaScript (Deno Edge Functions); SQL/PLpgSQL | Node.js, Python, Java, Go, Rust, Ruby, PHP, Docker | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | JS/TS (primary), static HTML/CSS/JS, Swift, Kotlin, Dart (Flutter) |
+| 3 | Supported frameworks | React, Next.js, Vue, Astro, Express, Django, Flask, Spring Boot (via Docker), static sites | Next.js, React, Astro, Angular, Vue, Svelte, static sites | Deno runtime (Edge Functions); SDKs for React, Next.js, Vue, Flutter | Framework-agnostic (Express, Spring Boot, FastAPI, Next.js, Docker) | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | React, Next.js, Vue, Nuxt, Angular, Svelte, Astro, static sites, React Native |
+| 4 | Availability and limitations of the free plan | Free Starter: up to 3 static-site-only apps, 1 GiB transfer/app/mo; no free backend containers; card validation required | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | Free tier: 500K Edge Function invocations/mo, 500 MB DB; pauses after 7 days idle | Free tier: $5/mo usage credit, 1 project, up to 3 services; sleeps when idle | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | Free tier (12 mo): 1,000 build min/mo, 5 GB storage, 15 GB served, 500K SSR req |
+| 5 | Implementation costs | $0 static sites (up to 3); $3/mo extra static; $5/mo+ containers; $0.02/GiB overage | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | $0 Free; Pro $25/mo (2M invocations, $2/1M extra) | $0 Free ($5 credit); Hobby $5/mo ($5 credit); Pro $20/mo + usage | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | Pay-as-you-go after free tier (~$0.01/build min, $0.15/GB served, $0.023/GB-mo storage) |
+| 6 | Integration with GitHub | Native GitHub integration with `Source Directory` monorepo support | Native import and push-to-deploy from `main` | GitHub Actions CLI deploy (`supabase functions deploy`) & branching (Pro) | Native GitHub integration with `Root Directory` monorepo support | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | Native GitHub integration with `appRoot` monorepo support |
+| 7 | CI/CD support | Native automatic build & deploy on push to `main` (`deploy_on_push`) | Native Git-driven deployments | CLI deploy or GitHub Actions (`supabase/setup-cli`) | Native automatic build and deploy on push to `main` | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | Native Git-driven builds via `amplify.yml` (Provision, Build, Deploy, Verify) |
+| 8 | Easy setup and deployment | High (GitHub connect + `Source Directory: 01-digitalocean`) | Very high (Root Directory + Deploy) | High (CLI login, link, `supabase functions deploy`) | Very high (import repo, set Root Directory, generate domain) | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | High (GitHub connect + `appRoot: 08-aws-amplify` + `amplify.yml`) |
+| 9 | Frontend application compatibility | Excellent (global CDN static sites, React, Vite, Next.js) | Excellent (static/CDN/frameworks) | Limited (primarily BaaS; Edge Functions can return HTML/JSON) | Good (serves Node/static/Next.js, though backend-focused) | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | Excellent (static SPAs, SSR frameworks, global CloudFront CDN) |
+| 10 | Backend application support | Good (long-running Node, Python, Go, Docker containers from $5/mo) | Serverless functions; not long-running servers | Serverless Edge Functions (Deno) + Postgres/Auth/Storage; no long-running JVM | Excellent (long-running Node.js, Spring Boot, Python, Docker) | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | Serverless via Amplify Backend (AppSync, Lambda, Cognito); not for long-running JVM |
+| 11 | Database support | Managed PostgreSQL, MySQL, Redis, MongoDB & dev DBs | Managed integrations; not VM-hosted DB | Native managed PostgreSQL (with `pgvector`, RLS, backups) | Built-in managed PostgreSQL, MySQL, Redis, MongoDB + volumes | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | Integrated DynamoDB (via AppSync/Gen 2) and optional RDS/Postgres |
+| 12 | Scalability | Global CDN for static; vertical CPU/RAM & horizontal replicas for paid services | Edge CDN + on-demand serverless/Fluid Compute | Auto-scaling Edge Functions; vertical DB compute scaling | Vertical CPU/RAM scaling + horizontal replicas | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | Global CloudFront CDN auto-scaling + managed serverless SSR compute |
+| 13 | Deployment environment configuration | Single Production environment from `main` (`01-digitalocean`) | Single Production environment from `main` | Single Production project/function (`hello-world`) | Single Production environment from `main` (`04-railway`) | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | Single Production environment from `main` (`AMPLIFY_MONOREPO_APP_ROOT=08-aws-amplify`) |
+| 14 | Security | Managed Let's Encrypt HTTPS, Edge DDoS protection, encrypted secrets | HTTPS, isolated builds, headers, no secrets in repo | HTTPS, PostgreSQL RLS, JWT verification on functions, encrypted secrets | HTTPS/TLS proxy, isolated containers, private networking, usage caps | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | Managed HTTPS/TLS, IAM roles, Cognito auth, env vars in console, custom headers |
+| 15 | Log monitoring and visualization | Activity tab, Build Logs, and Runtime Logs in App Platform console | Deployment/build/runtime logs in dashboard | Edge Function Logs Explorer & `supabase functions logs` CLI | Real-time build, deploy, and HTTP runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | Amplify Console build/deploy logs (Provision, Build, Deploy, Verify) + CloudWatch |
+| 16 | Advantages and disadvantages | Predictable pricing, $0 static sites, monorepo `Source Directory`; no free backend containers | Fast delivery and low operations; reduced low-level control | Instant Postgres + Edge Functions; not for long-running monoliths | Simple monorepo backend + DBs; Free tier sleeps on idle | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | Easy Git/CDN/AWS ecosystem integration; AWS billing complexity & no long-running JVM |
+| 17 | Technical limitations | 1 GiB/mo free static transfer; card required; dynamic services start at $5/mo | No custom Docker/long-running server as primary model | 150s–400s wall-clock / 2s CPU limit per Edge Function; Free pauses 7d | Free tier 0.5 GB RAM / 1 vCPU cap and idle sleep | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | Free tier expires after 12 mo; metered bandwidth/builds; requires `appRoot` alignment |
+| 18 | Applicability to the final project of the course | Strong for static frontend ($0/mo) and viable for Dockerized Spring Boot ($5/mo+) | Strong for frontend (S3 frontend alternative currently used); backend fit limited | Complementary BaaS (Postgres/Storage/Edge Functions); not primary JVM host | Strong for backend services (Spring Boot/Node) and managed DBs | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | Strong for AWS-hosted frontend (CloudFront/CDN) alongside EB/EC2 backend |
 
 ## 8. Selection and Justification of the Platform for the Final Project
 
@@ -677,7 +703,7 @@ This section is a technical draft. It must be finalized after all 8 platform col
 4. AWS Elastic Beanstalk provides a higher-control PaaS model: GitHub Actions packages the Node.js app, stores the bundle in S3, registers an application version, and updates one environment. The cost responsibility remains with the AWS resources used.
 5. A single deployment environment per platform satisfies the assignment rule and simplifies verification; no QA/Preview or dual-environment configuration is required.
 6. The Section 5.4 update cycle is reproducible by changing one version line (`v1.0.0` → `v1.1.0`) in either `config.js` or `app-config.json`, pushing to `main`, and verifying the new public output.
-7. [TO COMPLETE: Sebastián Ismael Escuntar Magno — conclusion for DigitalOcean App Platform.]
+7. **DigitalOcean App Platform (Sebastián Ismael Escuntar Magno):** DigitalOcean App Platform provides a clean, predictable PaaS workflow with native GitHub `Source Directory` monorepo support, automatic HTTPS/CDN, and a `$0/month` Starter tier for static sites (`01-digitalocean/`). While dynamic backend containers require a paid plan starting at `$5/month`, its simplicity and Managed Databases integration make it a solid alternative for both static frontends and containerized services.
 8. **Supabase & Railway (Brayann Rodrigo Sango Pilapaña):** Supabase demonstrates how a BaaS platform can expose a public HTTP "Hello World" through Deno-based Edge Functions without provisioning servers, though it is best suited as a managed database/auth/function complement rather than a primary monolith host. Railway provides a fast, container-based PaaS workflow with native monorepo `Root Directory` support, automatic GitHub builds, and managed databases, making it well suited for long-running Node.js or Spring Boot backend services.
 9. [TO COMPLETE: Jhostin Anderson Molina Panchi — conclusions for Netlify and Heroku.]
 10. **AWS Amplify (Fernando Santiago Lincango Callatasig):** AWS Amplify simplifies static and SSR frontend hosting inside the AWS ecosystem through native GitHub CI/CD, global CloudFront CDN delivery, managed HTTPS, and monorepo subfolder deployment via `appRoot` (`08-aws-amplify/`). It is a strong alternative for hosting the course project's frontend within AWS, while long-running Java/Spring Boot backends remain better suited for Elastic Beanstalk or EC2.
@@ -725,9 +751,15 @@ Reference style: APA 7th edition. Official technical documentation is prioritize
 
 <p class="apa-ref">Amazon Web Services. (n.d.). <em>Configuring HTTPS for your Elastic Beanstalk environment</em>. Retrieved December 21, 2026, from https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https.html</p>
 
-### DigitalOcean App Platform
+### DigitalOcean App Platform (completed)
 
-[TO COMPLETE: Sebastián Ismael Escuntar Magno — add APA 7 references from official DigitalOcean documentation.]
+<p class="apa-ref">DigitalOcean. (n.d.). <em>App Platform overview</em>. Retrieved December 21, 2026, from https://docs.digitalocean.com/products/app-platform/</p>
+
+<p class="apa-ref">DigitalOcean. (n.d.). <em>App Platform pricing</em>. Retrieved December 21, 2026, from https://www.digitalocean.com/pricing/app-platform</p>
+
+<p class="apa-ref">DigitalOcean. (n.d.). <em>How to manage source directories in monorepos</em>. Retrieved December 21, 2026, from https://docs.digitalocean.com/products/app-platform/how-to/manage-source-directories/</p>
+
+<p class="apa-ref">DigitalOcean. (n.d.). <em>Customer stories — DigitalOcean</em>. Retrieved December 21, 2026, from https://www.digitalocean.com/customers</p>
 
 ### Supabase (completed)
 
