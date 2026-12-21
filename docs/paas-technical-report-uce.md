@@ -175,70 +175,117 @@ Vercel is widely used by frontend and full-stack teams that need fast delivery a
 ### 4.3 Supabase
 
 **Responsible member:** Brayann Rodrigo Sango Pilapaña  
-**Status:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña]
+**Application in this monorepo:** `03-supabase/` (HTTP Edge Function `hello-world` in TypeScript/Deno, zero external dependencies)
 
 #### What is it?
 
-[TO COMPLETE: definition, purpose and main features, cloud service model (BaaS with Edge Functions), supported languages/frameworks, core services. Use official sources in Section 11.]
+Supabase is an open-source Backend as a Service (BaaS) platform built on top of PostgreSQL that provides developers with a managed Postgres database, authentication, instant auto-generated REST and GraphQL APIs, file storage, real-time subscriptions, vector embeddings (`pgvector`), and globally distributed **Edge Functions** powered by Deno. Within this comparative study, Supabase is evaluated as a BaaS/PaaS hybrid because, while its core product is managed backend infrastructure rather than arbitrary frontend hosting, its **Supabase Edge Functions** provide a serverless HTTP compute layer capable of serving web responses and APIs over public HTTPS endpoints.
+
+- **Cloud service model:** Backend as a Service (BaaS) with integrated Serverless Function-as-a-Service (Edge Functions).
+- **Supported languages/frameworks:** TypeScript and JavaScript (via the Deno runtime for Edge Functions); SQL/PLpgSQL for database logic; client SDKs for React, Next.js, Vue, Angular, Flutter, Swift, Kotlin, and Python.
+- **Core services:** Managed PostgreSQL database, Supabase Auth (JWT/OAuth2), PostgREST Data API, Realtime WebSockets, Object Storage with CDN, and Deno-based Edge Functions.
+- **Official documentation:** See Section 11 (Supabase sources).
 
 #### How does it work?
 
-[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+Each Supabase project provisions an isolated PostgreSQL instance together with supporting backend services (Kong API Gateway, GoTrue Auth, PostgREST, Realtime, Storage, and the Edge Runtime). Edge Functions are written in TypeScript, bundled via the Supabase CLI (`supabase functions deploy`), and executed on demand at edge locations using the Deno runtime.
+
+For this assignment, `03-supabase/supabase/functions/hello-world/index.ts` is deployed as a **single Production Edge Function** (`--no-verify-jwt` for public HTTP access) that returns an HTML page (or JSON via `?format=json`) containing `Hello World!` and all 8 mandatory fields.
+
+- **Infrastructure management:** Fully managed by Supabase (database, API gateway, TLS certificates, and Edge Runtime); developers manage schema, SQL policies, and function code.
+- **Scalability:** Edge Functions scale automatically per HTTP request across edge nodes; database compute scales vertically by selecting compute add-ons.
+- **Git integration / CI/CD:** Supports GitHub integration (branching for Pro plans and GitHub Actions workflows using `supabase/setup-cli` and `supabase functions deploy`).
+- **Environment variables:** Managed via Supabase Dashboard (*Edge Functions → Secrets*) or `supabase secrets set`; none are committed to the repository.
+- **Security:** HTTPS enforced by default, Row Level Security (RLS) on PostgreSQL tables, and JWT verification enabled by default on Edge Functions (explicitly disabled with `--no-verify-jwt` only for this public Hello World endpoint).
+- **Plans and costs:**
+  - **Free Plan ($0/month):** Includes 500,000 Edge Function invocations/month, 500 MB database storage, 1 GB file storage, and 50,000 monthly active users (projects pause after 7 days of inactivity; max 150s wall-clock duration and 2s CPU time per worker).
+  - **Pro Plan ($25/month):** Includes 2,000,000 Edge Function invocations/month ($2 per 1M additional invocations), 8 GB disk, 100 GB storage, no auto-pausing, and 400s max wall-clock duration.
+- **Advantages:** Rapid backend + Edge Function setup, PostgreSQL power with RLS, generous Free tier, built-in Auth/Storage/Realtime, and standard Deno/Web APIs.
+- **Disadvantages:** Not designed for hosting full-stack long-running servers (e.g., Spring Boot/Express monoliths) or multi-page static sites as its primary PaaS offering; Free tier projects pause after 7 days of inactivity.
 
 #### Who uses this platform?
 
-[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+Supabase is widely adopted by startups, AI engineering teams, and SaaS companies that want managed PostgreSQL paired with serverless APIs and authentication without managing AWS RDS or custom backend boilerplate. It is well suited for academic prototypes, hackathon MVPs, and production SaaS backends.
+
+- **Documented real use cases (official Supabase Customer Stories, `https://supabase.com/customers`):**
+  1. **Resend:** Scaled from an early-stage Y Combinator startup to handling millions of daily emails and thousands of paying customers using Supabase Auth and managed PostgreSQL.
+  2. **QA.tech:** Built an autonomous AI quality assurance platform relying on Supabase Database, Auth, Realtime, and Storage to scale agentic testing workloads for enterprise customers.
+  3. **Firecrawl / Berri AI:** Migrated AI vector workloads to Supabase Vector (`pgvector`) on PostgreSQL to unify relational metadata and vector similarity search in one platform.
+- **Applicability:** Strong fit as a managed PostgreSQL, Auth, Storage, or Edge Function complement in the course final project; not a replacement for the primary Java 21 / Spring Boot backend container.
 
 #### How is deployment carried out?
 
-[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots. Include the HTTP Edge Function justification.]
+**Technical justification (HTTP Edge Function):** Supabase is primarily a Backend as a Service (BaaS) rather than a traditional frontend/container PaaS. Implementing the Hello World application as an HTTP **Supabase Edge Function** (`supabase/functions/hello-world/index.ts`) provides a public HTTPS endpoint (`https://<project-ref>.supabase.co/functions/v1/hello-world`) that serves the 8 mandatory fields cleanly without requiring a separate hosting provider.
 
-1. Creating and setting up an account.
-2. Creation of a project.
-3. Repository configuration on GitHub.
-4. Linking the repository to the platform (Supabase CLI/local project).
-5. Runtime environment configuration (Deno Edge Functions).
-6. Configuration of dependencies and environment variables.
-7. Build process configuration (not required for a minimal Edge Function).
-8. Execution of the deployment process (`supabase functions deploy hello-world`).
-9. Retrieving the public URL.
-10. Verification of the application's operation.
-11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
-12. Viewing execution logs.
+1. **Creating and setting up an account:** Sign up or sign in at `https://supabase.com/` using a GitHub account.
+2. **Creation of a project:** Create a new project in the Supabase Dashboard (selecting organization, project name, database password, and region).
+3. **Repository configuration on GitHub:** Place the clean Edge Function code inside `03-supabase/supabase/functions/hello-world/index.ts` in `paas-hello-world-uce` (`main` branch), without secrets or `.env` files.
+4. **Linking the repository to the platform:** Authenticate the Supabase CLI locally (`supabase login`) and link the local directory to the remote project (`supabase link --project-ref <PROJECT_REF>`).
+5. **Runtime environment configuration:** Edge Functions run on the **Deno** runtime (`import "jsr:@supabase/functions-js/edge-runtime.d.ts";` and `Deno.serve(...)`), requiring no Node.js `package.json` or server port binding.
+6. **Configuration of dependencies and environment variables:** Zero external dependencies are used; `APP_CONFIG` holds the 8 mandatory fields directly in `index.ts`. No secret environment variables are required.
+7. **Build process configuration:** No manual build step is required; the Supabase CLI automatically bundles TypeScript code during deployment.
+8. **Execution of the deployment process:** Deploy to the single Production environment with `supabase functions deploy hello-world --no-verify-jwt`.
+9. **Retrieving the public URL:** Copy the generated endpoint URL (`https://<project-ref>.supabase.co/functions/v1/hello-world`) from the CLI output or Supabase Dashboard (*Edge Functions*).
+10. **Verification of the application's operation:** Open the public URL in a browser (HTML view) and append `?format=json` to verify `Hello World!`, all 8 mandatory fields, and `v1.0.0`.
+11. **Application update through a source code change (`v1.0.0` → `v1.1.0`):** Edit `version: "v1.0.0"` to `"v1.1.0"` in `03-supabase/supabase/functions/hello-world/index.ts`, commit and push to `main`, redeploy with `supabase functions deploy hello-world --no-verify-jwt`, and verify `v1.1.0` at the public URL.
+12. **Viewing execution logs:** Open **Edge Functions → hello-world → Logs** in the Supabase Dashboard (or run `supabase functions logs hello-world`) to inspect invocation status codes (`200 OK`) and structured JSON request logs; capture the 6 screenshots for Section 6.
 
 ### 4.4 Railway
 
 **Responsible member:** Brayann Rodrigo Sango Pilapaña  
-**Status:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña]
+**Application in this monorepo:** `04-railway/` (clean Node.js HTTP server, zero external dependencies)
 
 #### What is it?
 
-[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+Railway is a modern cloud Platform as a Service (PaaS) designed to build, deploy, and scale backend services, full-stack web applications, cron jobs, and managed databases directly from GitHub repositories or Dockerfiles. Its primary goal is to eliminate infrastructure boilerplate (VPCs, load balancers, reverse proxies, and TLS setup) while offering container-level flexibility and automatic builds via Railpack/Nixpacks.
+
+- **Cloud service model:** Container-based Platform as a Service (PaaS) with managed databases and volume storage.
+- **Supported languages/frameworks:** Language- and framework-agnostic via Railpack/Nixpacks and custom Dockerfiles; first-class support for Node.js, Python, Java (Spring Boot), Go, Rust, Ruby, PHP, and static sites.
+- **Core services:** GitHub-driven builds, private networking between services, managed databases (PostgreSQL, MySQL, Redis, MongoDB), persistent volumes, automatic HTTPS domains, and centralized build/runtime logs.
+- **Official documentation:** See Section 11 (Railway sources).
 
 #### How does it work?
 
-[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+When connected to a GitHub repository, Railway monitors pushes to the configured branch (`main`) and automatically detects the application runtime (or uses a `Dockerfile` / `package.json` `start` script). It builds an OCI container image, injects environment variables (including `PORT`), and deploys the service to a managed runtime behind an automatic HTTPS proxy.
+
+For this assignment, `04-railway/` is configured as a monorepo subfolder service (**Root Directory = `04-railway`**) running a zero-dependency Node.js server (`server.js`) that reads `app-config.json` and exposes `/`, `/health`, and `/api/info` in a **single Production environment**.
+
+- **Infrastructure management:** Fully managed by Railway (container scheduling, TLS termination, reverse proxy, private networking, and zero-downtime rollouts).
+- **Scalability:** Vertical scaling up to 48 vCPU / 48 GB RAM on Hobby (and higher on Pro) plus horizontal replicas; usage-based billing measures active CPU/RAM consumption.
+- **Git integration / CI/CD:** Native GitHub integration. Every push to `main` touching `04-railway/` triggers an automatic Production build and redeployment.
+- **Environment variables:** Managed per service in the Railway Dashboard (*Variables* tab); Railway automatically provides `PORT`, and no secrets are stored in the repository.
+- **Security:** Automatic HTTPS/TLS, isolated service containers, private internal networking (`*.railway.internal`), and configurable workspace spending limits.
+- **Plans and costs:**
+  - **Free Plan ($0/month):** $5/month in free usage credits (no credit card required), 1 project, up to 3 services (max 1 vCPU / 0.5 GB RAM per service); services sleep when idle and wake on incoming requests.
+  - **Hobby Plan ($5/month):** Includes $5 of monthly usage credit; always-on services (do not sleep), up to 50 projects/services.
+  - **Pro Plan ($20/month per workspace):** Includes $20 of monthly usage credit, 99.99% availability target, 30-day log retention, and unlimited workspace seats. Overages are billed by active usage ($10/GB RAM/month, $20/vCPU/month, $0.05/GB egress).
+- **Advantages:** Effortless monorepo subfolder deployment (`Root Directory`), supports long-running servers (Node.js, Spring Boot, Docker) and databases in one canvas, fast GitHub auto-deploys, and transparent usage-based pricing.
+- **Disadvantages:** Free tier services sleep when idle (causing cold-start latency on first request); costs can grow if heavy workloads exceed included monthly credits without a configured usage limit.
 
 #### Who uses this platform?
 
-[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+Railway is used by startups, AI agent platforms, and engineering teams migrating away from complex AWS/Kubernetes setups to ship backend services and databases faster. It is ideal for academic full-stack projects, microservices, and production web APIs.
+
+- **Documented real use cases (official Railway Customer Stories, `https://railway.com/customers` and `https://blog.railway.com/`):**
+  1. **G2X:** Cut infrastructure costs by 87% and deployed software 7x faster after migrating their federal contractor platform from a major hyperscale cloud provider to Railway.
+  2. **HR.com:** Migrated a 27-year-old community platform serving 2 million members from AWS to Railway to simplify operations and speed up deployments.
+  3. **Bilt:** Uses Railway to power marketing engineering workloads handling high-concurrency traffic (1,500+ requests per second with sub-50ms response times).
+- **Applicability:** Strong fit for the course final project's backend services (Spring Boot APIs, Node.js workers, and managed MySQL/MongoDB/Redis databases) as well as this minimal Node.js Hello World.
 
 #### How is deployment carried out?
 
-[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots.]
-
-1. Creating and setting up an account.
-2. Creation of a project.
-3. Repository configuration on GitHub.
-4. Linking the repository to the platform.
-5. Runtime environment configuration.
-6. Configuration of dependencies and environment variables.
-7. Build process configuration.
-8. Execution of the deployment process.
-9. Retrieving the public URL.
-10. Verification of the application's operation.
-11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
-12. Viewing execution logs.
+1. **Creating and setting up an account:** Sign in at `https://railway.com/` using a GitHub account.
+2. **Creation of a project:** Click **New Project → Deploy from GitHub repo** and select `paas-hello-world-uce`.
+3. **Repository configuration on GitHub:** Ensure `04-railway/` on `main` contains `package.json`, `server.js`, `app-config.json`, and `styles.css`.
+4. **Linking the repository to the platform:** In the service **Settings → Source**, set **Root Directory = `04-railway`** and branch = `main` (single Production environment).
+5. **Runtime environment configuration:** Railway automatically detects Node.js (`>=20.0.0` from `package.json` `engines`) and binds the HTTP server to `process.env.PORT` on `0.0.0.0`.
+6. **Configuration of dependencies and environment variables:** Zero external npm dependencies are required; Railway injects `PORT` automatically. No secrets are needed.
+7. **Build process configuration:** No custom build step is required; Railway uses `npm start` (`node server.js`) as the start command.
+8. **Execution of the deployment process:** Trigger the initial deploy; subsequent pushes to `main` redeploy automatically.
+9. **Retrieving the public URL:** Go to **Settings → Networking → Generate Domain** to obtain the public `*.up.railway.app` URL.
+10. **Verification of the application's operation:** Open the public URL in a browser and check `/health` and `/api/info` to confirm `Hello World!`, all 8 mandatory fields, and `v1.0.0`.
+11. **Application update through a source code change (`v1.0.0` → `v1.1.0`):** Edit `"version": "v1.0.0"` to `"v1.1.0"` in `04-railway/app-config.json`, commit, and push to `main` to trigger automatic redeployment, then verify `v1.1.0` at the public URL.
+12. **Viewing execution logs:** Open the service **Deployments → View Logs** (Build Logs and Deploy/HTTP Logs) in the Railway Dashboard to verify startup and `GET /` request logs; capture the 6 screenshots for Section 6.
 
 ### 4.5 Netlify
 
@@ -404,8 +451,8 @@ The following table contains exactly one public URL per platform, all marked `[P
 |---|---|---|
 | DigitalOcean App Platform | [PENDING] | Pending |
 | Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
-| Supabase | [PENDING] | Pending |
-| Railway | [PENDING] | Pending |
+| Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.0.0`) |
+| Railway | [PENDING] | Ready for deployment (`04-railway/`) |
 | Netlify | [PENDING] | Pending |
 | Heroku | [PENDING] | Pending (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |
@@ -427,9 +474,17 @@ Pure static site with zero dependencies and no build step. `index.html` contains
 
 Pure Node.js server using only built-in `node:http`, `node:fs`, and `node:path`. `package.json` declares Node >= 20 and `start`/`check` scripts. `app-config.json` is the single source of truth for the 8 mandatory fields. `server.js` performs server-side rendering for `GET /`, serves `GET /styles.css`, exposes `GET /health` (`status: "UP"`) and `GET /api/info` (8 fields plus `nodeVersion`, `uptimeSeconds`, `timestamp`), and provides clean 404/500 handling. `.ebignore` excludes docs, secrets, and local artifacts. Deployment is automated through the root GitHub Actions workflow.
 
+#### Supabase (`03-supabase/`)
+
+Minimal HTTP Edge Function (`supabase/functions/hello-world/index.ts`) running on Supabase's Deno Edge Runtime with zero external dependencies. `APP_CONFIG` stores the 8 mandatory fields and `version` (`v1.0.0`) in a single editable object. The function serves a styled HTML page by default for browser verification and returns structured JSON when `?format=json` or `Accept: application/json` is requested.
+
+#### Railway (`04-railway/`)
+
+Pure Node.js HTTP server (`server.js`) using only built-in `node:http`, `node:fs`, and `node:path` modules, matching the zero-dependency architecture of `07-aws-elastic-beanstalk/`. `app-config.json` is the single editable source of truth for the 8 mandatory fields. The server binds to `0.0.0.0` and `process.env.PORT` and exposes `GET /`, `GET /styles.css`, `GET /health`, and `GET /api/info`. Deployment uses **Root Directory = `04-railway`** on `main` in a single Production environment.
+
 ### 5.4 Special Platform Notes
 
-- **Supabase:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — HTTP Edge Function justification and public endpoint].
+- **Supabase:** Supabase is a Backend as a Service (BaaS) rather than a general-purpose frontend/container PaaS. Therefore, the Hello World application is implemented as a **Supabase Edge Function HTTP endpoint** (`supabase/functions/hello-world/index.ts`) deployed with `--no-verify-jwt` so the public URL (`https://<project-ref>.supabase.co/functions/v1/hello-world`) can be verified directly in a browser without embedding API keys.
 - **Heroku:** A **paid Heroku plan will be used** for this assignment. The monorepo is deployed with `git subtree push --prefix 06-heroku heroku main`, using `main` as the only environment. No alternative platform is considered.
 - **AWS cost control:** Keep one EB environment; after grading, review and clean up AWS resources and paid-platform usage.
 
@@ -474,24 +529,24 @@ The matrix uses the exact 18 criteria required by the assignment. Vercel and AWS
 
 | No. | Criterion | DigitalOcean App Platform | Vercel | Supabase | Railway | Netlify | Heroku | AWS Elastic Beanstalk | AWS Amplify |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Cloud service model | [TO COMPLETE] | PaaS / Frontend Cloud with serverless functions | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | [TO COMPLETE] |
-| 2 | Supported programming languages | [TO COMPLETE] | JS/TS primary; static HTML/CSS/JS; framework builds | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | [TO COMPLETE] |
-| 3 | Supported frameworks | [TO COMPLETE] | Next.js, React, Astro, Angular, Vue, Svelte, static sites | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | [TO COMPLETE] |
-| 4 | Availability and limitations of the free plan | [TO COMPLETE] | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
-| 5 | Implementation costs | [TO COMPLETE] | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
-| 6 | Integration with GitHub | [TO COMPLETE] | Native import and push-to-deploy from `main` | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | [TO COMPLETE] |
-| 7 | CI/CD support | [TO COMPLETE] | Native Git-driven deployments | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | [TO COMPLETE] |
-| 8 | Easy setup and deployment | [TO COMPLETE] | Very high (Root Directory + Deploy) | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | [TO COMPLETE] |
-| 9 | Frontend application compatibility | [TO COMPLETE] | Excellent (static/CDN/frameworks) | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | [TO COMPLETE] |
-| 10 | Backend application support | [TO COMPLETE] | Serverless functions; not long-running servers | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | [TO COMPLETE] |
-| 11 | Database support | [TO COMPLETE] | Managed integrations; not VM-hosted DB | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | [TO COMPLETE] |
-| 12 | Scalability | [TO COMPLETE] | Edge CDN + on-demand serverless/Fluid Compute | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | [TO COMPLETE] |
-| 13 | Deployment environment configuration | [TO COMPLETE] | Single Production environment from `main` | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | [TO COMPLETE] |
-| 14 | Security | [TO COMPLETE] | HTTPS, isolated builds, headers, no secrets in repo | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | [TO COMPLETE] |
-| 15 | Log monitoring and visualization | [TO COMPLETE] | Deployment/build/runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | [TO COMPLETE] |
-| 16 | Advantages and disadvantages | [TO COMPLETE] | Fast delivery and low operations; reduced low-level control | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | [TO COMPLETE] |
-| 17 | Technical limitations | [TO COMPLETE] | No custom Docker/long-running server as primary model | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | [TO COMPLETE] |
-| 18 | Applicability to the final project of the course | [TO COMPLETE] | Strong for frontend (S3 frontend alternative currently used); backend fit limited | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | [TO COMPLETE] |
+| 1 | Cloud service model | [TO COMPLETE] | PaaS / Frontend Cloud with serverless functions | BaaS (Managed Postgres) with Serverless Edge Functions | Container-based PaaS with managed databases | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | [TO COMPLETE] |
+| 2 | Supported programming languages | [TO COMPLETE] | JS/TS primary; static HTML/CSS/JS; framework builds | TypeScript, JavaScript (Deno Edge Functions); SQL/PLpgSQL | Node.js, Python, Java, Go, Rust, Ruby, PHP, Docker | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | [TO COMPLETE] |
+| 3 | Supported frameworks | [TO COMPLETE] | Next.js, React, Astro, Angular, Vue, Svelte, static sites | Deno runtime (Edge Functions); SDKs for React, Next.js, Vue, Flutter | Framework-agnostic (Express, Spring Boot, FastAPI, Next.js, Docker) | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | [TO COMPLETE] |
+| 4 | Availability and limitations of the free plan | [TO COMPLETE] | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | Free tier: 500K Edge Function invocations/mo, 500 MB DB; pauses after 7 days idle | Free tier: $5/mo usage credit, 1 project, up to 3 services; sleeps when idle | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
+| 5 | Implementation costs | [TO COMPLETE] | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | $0 Free; Pro $25/mo (2M invocations, $2/1M extra) | $0 Free ($5 credit); Hobby $5/mo ($5 credit); Pro $20/mo + usage | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
+| 6 | Integration with GitHub | [TO COMPLETE] | Native import and push-to-deploy from `main` | GitHub Actions CLI deploy (`supabase functions deploy`) & branching (Pro) | Native GitHub integration with `Root Directory` monorepo support | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | [TO COMPLETE] |
+| 7 | CI/CD support | [TO COMPLETE] | Native Git-driven deployments | CLI deploy or GitHub Actions (`supabase/setup-cli`) | Native automatic build and deploy on push to `main` | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | [TO COMPLETE] |
+| 8 | Easy setup and deployment | [TO COMPLETE] | Very high (Root Directory + Deploy) | High (CLI login, link, `supabase functions deploy`) | Very high (import repo, set Root Directory, generate domain) | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | [TO COMPLETE] |
+| 9 | Frontend application compatibility | [TO COMPLETE] | Excellent (static/CDN/frameworks) | Limited (primarily BaaS; Edge Functions can return HTML/JSON) | Good (serves Node/static/Next.js, though backend-focused) | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | [TO COMPLETE] |
+| 10 | Backend application support | [TO COMPLETE] | Serverless functions; not long-running servers | Serverless Edge Functions (Deno) + Postgres/Auth/Storage; no long-running JVM | Excellent (long-running Node.js, Spring Boot, Python, Docker) | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | [TO COMPLETE] |
+| 11 | Database support | [TO COMPLETE] | Managed integrations; not VM-hosted DB | Native managed PostgreSQL (with `pgvector`, RLS, backups) | Built-in managed PostgreSQL, MySQL, Redis, MongoDB + volumes | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | [TO COMPLETE] |
+| 12 | Scalability | [TO COMPLETE] | Edge CDN + on-demand serverless/Fluid Compute | Auto-scaling Edge Functions; vertical DB compute scaling | Vertical CPU/RAM scaling + horizontal replicas | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | [TO COMPLETE] |
+| 13 | Deployment environment configuration | [TO COMPLETE] | Single Production environment from `main` | Single Production project/function (`hello-world`) | Single Production environment from `main` (`04-railway`) | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | [TO COMPLETE] |
+| 14 | Security | [TO COMPLETE] | HTTPS, isolated builds, headers, no secrets in repo | HTTPS, PostgreSQL RLS, JWT verification on functions, encrypted secrets | HTTPS/TLS proxy, isolated containers, private networking, usage caps | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | [TO COMPLETE] |
+| 15 | Log monitoring and visualization | [TO COMPLETE] | Deployment/build/runtime logs in dashboard | Edge Function Logs Explorer & `supabase functions logs` CLI | Real-time build, deploy, and HTTP runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | [TO COMPLETE] |
+| 16 | Advantages and disadvantages | [TO COMPLETE] | Fast delivery and low operations; reduced low-level control | Instant Postgres + Edge Functions; not for long-running monoliths | Simple monorepo backend + DBs; Free tier sleeps on idle | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | [TO COMPLETE] |
+| 17 | Technical limitations | [TO COMPLETE] | No custom Docker/long-running server as primary model | 150s–400s wall-clock / 2s CPU limit per Edge Function; Free pauses 7d | Free tier 0.5 GB RAM / 1 vCPU cap and idle sleep | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | [TO COMPLETE] |
+| 18 | Applicability to the final project of the course | [TO COMPLETE] | Strong for frontend (S3 frontend alternative currently used); backend fit limited | Complementary BaaS (Postgres/Storage/Edge Functions); not primary JVM host | Strong for backend services (Spring Boot/Node) and managed DBs | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | [TO COMPLETE] |
 
 ## 8. Selection and Justification of the Platform for the Final Project
 
@@ -534,7 +589,7 @@ This section is a technical draft. It must be finalized after all 8 platform col
 5. A single deployment environment per platform satisfies the assignment rule and simplifies verification; no QA/Preview or dual-environment configuration is required.
 6. The Section 5.4 update cycle is reproducible by changing one version line (`v1.0.0` → `v1.1.0`) in either `config.js` or `app-config.json`, pushing to `main`, and verifying the new public output.
 7. [TO COMPLETE: Sebastián Ismael Escuntar Magno — conclusion for DigitalOcean App Platform.]
-8. [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — conclusions for Supabase and Railway.]
+8. **Supabase & Railway (Brayann Rodrigo Sango Pilapaña):** Supabase demonstrates how a BaaS platform can expose a public HTTP "Hello World" through Deno-based Edge Functions without provisioning servers, though it is best suited as a managed database/auth/function complement rather than a primary monolith host. Railway provides a fast, container-based PaaS workflow with native monorepo `Root Directory` support, automatic GitHub builds, and managed databases, making it well suited for long-running Node.js or Spring Boot backend services.
 9. [TO COMPLETE: Jhostin Anderson Molina Panchi — conclusions for Netlify and Heroku.]
 10. [TO COMPLETE: Fernando Santiago Lincango Callatasig — conclusion for AWS Amplify.]
 
@@ -585,13 +640,29 @@ Reference style: APA 7th edition. Official technical documentation is prioritize
 
 [TO COMPLETE: Sebastián Ismael Escuntar Magno — add APA 7 references from official DigitalOcean documentation.]
 
-### Supabase
+### Supabase (completed)
 
-[TO COMPLETE: Brayann Rodrigo Sango Pilapaña — add APA 7 references from official Supabase documentation.]
+<p class="apa-ref">Supabase. (n.d.). <em>Edge Functions documentation</em>. Retrieved December 21, 2026, from https://supabase.com/docs/guides/functions</p>
 
-### Railway
+<p class="apa-ref">Supabase. (n.d.). <em>Edge Functions limits</em>. Retrieved December 21, 2026, from https://supabase.com/docs/guides/functions/limits</p>
 
-[TO COMPLETE: Brayann Rodrigo Sango Pilapaña — add APA 7 references from official Railway documentation.]
+<p class="apa-ref">Supabase. (n.d.). <em>Pricing</em>. Retrieved December 21, 2026, from https://supabase.com/pricing</p>
+
+<p class="apa-ref">Supabase. (n.d.). <em>Supabase CLI reference</em>. Retrieved December 21, 2026, from https://supabase.com/docs/reference/cli/introduction</p>
+
+<p class="apa-ref">Supabase. (n.d.). <em>Customer stories</em>. Retrieved December 21, 2026, from https://supabase.com/customers</p>
+
+### Railway (completed)
+
+<p class="apa-ref">Railway. (n.d.). <em>Railway documentation</em>. Retrieved December 21, 2026, from https://docs.railway.com/</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Deployments and monorepo configuration</em>. Retrieved December 21, 2026, from https://docs.railway.com/guides/monorepo</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Pricing plans and usage</em>. Retrieved December 21, 2026, from https://railway.com/pricing</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Customer stories</em>. Retrieved December 21, 2026, from https://railway.com/customers</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Railway blog — Customer stories</em>. Retrieved December 21, 2026, from https://blog.railway.com/</p>
 
 ### Netlify
 

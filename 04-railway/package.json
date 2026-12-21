@@ -1,0 +1,13 @@
+{
+  "name": "railway-hello-world-uce",
+  "version": "1.0.0",
+  "description": "Minimal Node.js Hello World application for Railway (Web Programming, UCE).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

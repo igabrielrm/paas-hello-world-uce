@@ -7,7 +7,7 @@
 5. A single deployment environment per platform satisfies the assignment rule and simplifies verification; no QA/Preview or dual-environment configuration is required.
 6. The Section 5.4 update cycle is reproducible by changing one version line (`v1.0.0` → `v1.1.0`) in either `config.js` or `app-config.json`, pushing to `main`, and verifying the new public output.
 7. [TO COMPLETE: Sebastián Ismael Escuntar Magno — conclusion for DigitalOcean App Platform.]
-8. [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — conclusions for Supabase and Railway.]
+8. **Supabase & Railway (Brayann Rodrigo Sango Pilapaña):** Supabase demonstrates how a BaaS platform can expose a public HTTP "Hello World" through Deno-based Edge Functions without provisioning servers, though it is best suited as a managed database/auth/function complement rather than a primary monolith host. Railway provides a fast, container-based PaaS workflow with native monorepo `Root Directory` support, automatic GitHub builds, and managed databases, making it well suited for long-running Node.js or Spring Boot backend services.
 9. [TO COMPLETE: Jhostin Anderson Molina Panchi — conclusions for Netlify and Heroku.]
 10. [TO COMPLETE: Fernando Santiago Lincango Callatasig — conclusion for AWS Amplify.]
 

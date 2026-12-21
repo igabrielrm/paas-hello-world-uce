@@ -8,8 +8,8 @@ The following table contains exactly one public URL per platform, all marked `[P
 |---|---|---|
 | DigitalOcean App Platform | [PENDING] | Pending |
 | Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
-| Supabase | [PENDING] | Pending |
-| Railway | [PENDING] | Pending |
+| Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.0.0`) |
+| Railway | [PENDING] | Ready for deployment (`04-railway/`) |
 | Netlify | [PENDING] | Pending |
 | Heroku | [PENDING] | Pending (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |
@@ -31,8 +31,16 @@ Pure static site with zero dependencies and no build step. `index.html` contains
 
 Pure Node.js server using only built-in `node:http`, `node:fs`, and `node:path`. `package.json` declares Node >= 20 and `start`/`check` scripts. `app-config.json` is the single source of truth for the 8 mandatory fields. `server.js` performs server-side rendering for `GET /`, serves `GET /styles.css`, exposes `GET /health` (`status: "UP"`) and `GET /api/info` (8 fields plus `nodeVersion`, `uptimeSeconds`, `timestamp`), and provides clean 404/500 handling. `.ebignore` excludes docs, secrets, and local artifacts. Deployment is automated through the root GitHub Actions workflow.
 
+#### Supabase (`03-supabase/`)
+
+Minimal HTTP Edge Function (`supabase/functions/hello-world/index.ts`) running on Supabase's Deno Edge Runtime with zero external dependencies. `APP_CONFIG` stores the 8 mandatory fields and `version` (`v1.0.0`) in a single editable object. The function serves a styled HTML page by default for browser verification and returns structured JSON when `?format=json` or `Accept: application/json` is requested.
+
+#### Railway (`04-railway/`)
+
+Pure Node.js HTTP server (`server.js`) using only built-in `node:http`, `node:fs`, and `node:path` modules, matching the zero-dependency architecture of `07-aws-elastic-beanstalk/`. `app-config.json` is the single editable source of truth for the 8 mandatory fields. The server binds to `0.0.0.0` and `process.env.PORT` and exposes `GET /`, `GET /styles.css`, `GET /health`, and `GET /api/info`. Deployment uses **Root Directory = `04-railway`** on `main` in a single Production environment.
+
 ### 5.4 Special Platform Notes
 
-- **Supabase:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — HTTP Edge Function justification and public endpoint].
+- **Supabase:** Supabase is a Backend as a Service (BaaS) rather than a general-purpose frontend/container PaaS. Therefore, the Hello World application is implemented as a **Supabase Edge Function HTTP endpoint** (`supabase/functions/hello-world/index.ts`) deployed with `--no-verify-jwt` so the public URL (`https://<project-ref>.supabase.co/functions/v1/hello-world`) can be verified directly in a browser without embedding API keys.
 - **Heroku:** A **paid Heroku plan will be used** for this assignment. The monorepo is deployed with `git subtree push --prefix 06-heroku heroku main`, using `main` as the only environment. No alternative platform is considered.
 - **AWS cost control:** Keep one EB environment; after grading, review and clean up AWS resources and paid-platform usage.

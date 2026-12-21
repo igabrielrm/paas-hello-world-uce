@@ -30,13 +30,29 @@ Reference style: APA 7th edition. Official technical documentation is prioritize
 
 [TO COMPLETE: Sebastián Ismael Escuntar Magno — add APA 7 references from official DigitalOcean documentation.]
 
-### Supabase
+### Supabase (completed)
 
-[TO COMPLETE: Brayann Rodrigo Sango Pilapaña — add APA 7 references from official Supabase documentation.]
+<p class="apa-ref">Supabase. (n.d.). <em>Edge Functions documentation</em>. Retrieved December 21, 2026, from https://supabase.com/docs/guides/functions</p>
 
-### Railway
+<p class="apa-ref">Supabase. (n.d.). <em>Edge Functions limits</em>. Retrieved December 21, 2026, from https://supabase.com/docs/guides/functions/limits</p>
 
-[TO COMPLETE: Brayann Rodrigo Sango Pilapaña — add APA 7 references from official Railway documentation.]
+<p class="apa-ref">Supabase. (n.d.). <em>Pricing</em>. Retrieved December 21, 2026, from https://supabase.com/pricing</p>
+
+<p class="apa-ref">Supabase. (n.d.). <em>Supabase CLI reference</em>. Retrieved December 21, 2026, from https://supabase.com/docs/reference/cli/introduction</p>
+
+<p class="apa-ref">Supabase. (n.d.). <em>Customer stories</em>. Retrieved December 21, 2026, from https://supabase.com/customers</p>
+
+### Railway (completed)
+
+<p class="apa-ref">Railway. (n.d.). <em>Railway documentation</em>. Retrieved December 21, 2026, from https://docs.railway.com/</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Deployments and monorepo configuration</em>. Retrieved December 21, 2026, from https://docs.railway.com/guides/monorepo</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Pricing plans and usage</em>. Retrieved December 21, 2026, from https://railway.com/pricing</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Customer stories</em>. Retrieved December 21, 2026, from https://railway.com/customers</p>
+
+<p class="apa-ref">Railway. (n.d.). <em>Railway blog — Customer stories</em>. Retrieved December 21, 2026, from https://blog.railway.com/</p>
 
 ### Netlify
 

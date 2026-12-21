@@ -2,7 +2,8 @@
 
 **Responsible:** Brayann Rodrigo Sango Pilapaña  
 **Platform:** Supabase  
-**Status:** Pending (to be completed by the responsible member)
+**Status:** Deployed (`v1.0.0`)  
+**Public URL:** https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world
 
 ## Goal
 Deploy a minimal "Hello World" that displays the 8 mandatory fields (see `../shared/group-data.json`) using a **single deployment environment**.
