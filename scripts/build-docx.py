@@ -8,10 +8,16 @@ Usage: python scripts/build-docx.py
 from __future__ import annotations
 
 import html
+import io
 import os
 import re
 import sys
 from pathlib import Path
+
+try:
+    from PIL import Image as PILImage
+except ImportError:
+    PILImage = None
 
 try:
     from docx import Document
@@ -45,6 +51,7 @@ MARKERS = [
 ]
 TODO_RE = re.compile(r"\[TO COMPLETE[^\]]*\]")
 SCREENSHOT_RE = re.compile(r"\[INSERT SCREENSHOT: ([^\]]+)\]")
+IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 
 
 def set_cell_shading(cell, fill: str) -> None:
@@ -185,6 +192,19 @@ def format_marker_runs(paragraph, text: str) -> None:
         paragraph.add_run(text[cursor:])
 
 
+def add_picture_safe(run, img_path: Path, width) -> None:
+    try:
+        run.add_picture(str(img_path), width=width)
+    except Exception:
+        if PILImage is None:
+            raise
+        buf = io.BytesIO()
+        with PILImage.open(img_path) as im:
+            im.convert("RGB").save(buf, format="PNG")
+        buf.seek(0)
+        run.add_picture(buf, width=width)
+
+
 def add_table(doc, lines: list[str]) -> None:
     rows = []
     for line in lines:
@@ -214,7 +234,19 @@ def add_table(doc, lines: list[str]) -> None:
             set_cell_margins(cell)
             para = cell.paragraphs[0]
             para.paragraph_format.space_after = Pt(0)
-            format_marker_runs(para, clean_inline(cell_text))
+            imgs = list(IMAGE_RE.finditer(cell_text))
+            if imgs:
+                para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                for idx_img, m in enumerate(imgs):
+                    img_path = DOCS / m.group(2).strip()
+                    if img_path.exists():
+                        if idx_img > 0:
+                            para.add_run("\n")
+                        add_picture_safe(para.add_run(), img_path, width=Cm(2.1))
+                    else:
+                        para.add_run(f"[Missing image: {m.group(2)}]")
+            else:
+                format_marker_runs(para, clean_inline(cell_text))
             for run in para.runs:
                 run.font.size = Pt(8)
                 run.font.name = "Calibri"
@@ -450,6 +482,29 @@ def main() -> None:
             para = doc.add_paragraph()
             para.paragraph_format.left_indent = Cm(0.7)
             format_marker_runs(para, clean_inline(line.lstrip("> ")))
+            i += 1
+            continue
+
+        img_match = IMAGE_RE.fullmatch(line)
+        if img_match:
+            alt_text, rel_path = img_match.group(1).strip(), img_match.group(2).strip()
+            img_path = DOCS / rel_path
+            if img_path.exists():
+                img_para = doc.add_paragraph()
+                img_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                img_para.paragraph_format.space_before = Pt(6)
+                img_para.paragraph_format.space_after = Pt(2)
+                add_picture_safe(img_para.add_run(), img_path, width=Cm(15.2))
+                if alt_text:
+                    cap = doc.add_paragraph()
+                    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    cap.paragraph_format.space_after = Pt(8)
+                    crun = cap.add_run(alt_text)
+                    crun.italic = True
+                    crun.font.size = Pt(8.5)
+                    crun.font.color.rgb = MUTED
+            else:
+                add_screenshot_box(doc, f"Missing image: {rel_path}")
             i += 1
             continue
 
