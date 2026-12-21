@@ -569,7 +569,7 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 
 | Platform | 1. Successful deploy | 2. Public URL | 3. Hello World! + 8 fields | 4. Source change `v1.0.0` → `v1.1.0` | 5. New deployment | 6. Verification + logs |
 |---|---|---|---|---|---|---|
-| DigitalOcean App Platform | [INSERT SCREENSHOT: DO deploy success] | [INSERT SCREENSHOT: DO public URL] | [INSERT SCREENSHOT: DO page with 8 fields v1.0.0] | [INSERT SCREENSHOT: DO commit diff v1.1.0] | [INSERT SCREENSHOT: DO redeploy] | [INSERT SCREENSHOT: DO v1.1.0 + logs] |
+| DigitalOcean App Platform | ![DigitalOcean deploy success v1.0.0](assets/evidence/01-digitalocean/01-digitalocean-deploy-success-v1.0.0.jpg) | ![DigitalOcean public URL v1.0.0](assets/evidence/01-digitalocean/02-digitalocean-url-8fields-v1.0.0.jpg) | ![DigitalOcean 8 fields v1.0.0](assets/evidence/01-digitalocean/02-digitalocean-url-8fields-v1.0.0.jpg) | ![DigitalOcean diff v1.1.0](assets/evidence/01-digitalocean/03-digitalocean-diff-v1.1.0.png) | ![DigitalOcean redeploy v1.1.0](assets/evidence/01-digitalocean/04-digitalocean-url-8fields-v1.1.0.jpg) | ![DigitalOcean logs v1.1.0](assets/evidence/01-digitalocean/05-digitalocean-deploy-logs-v1.1.0.jpg) |
 | Vercel | [INSERT SCREENSHOT: Vercel deploy success] | [INSERT SCREENSHOT: Vercel public URL] | [INSERT SCREENSHOT: Vercel page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Vercel config.js change v1.1.0] | [INSERT SCREENSHOT: Vercel redeploy from main] | [INSERT SCREENSHOT: Vercel v1.1.0 + build logs] |
 | Supabase | ![Supabase deploy & endpoint](assets/evidence/03-supabase/01-supabase-deploy-details.png) | ![Supabase endpoint URL v1.0.0](assets/evidence/03-supabase/02-supabase-url-v1.0.0.jpg) | ![Supabase 8 fields v1.0.0](assets/evidence/03-supabase/02-supabase-url-v1.0.0.jpg) | ![Supabase diff v1.1.0](assets/evidence/03-supabase/03-supabase-diff-index-ts-v1.1.0.png) | ![Supabase redeploy v1.1.0](assets/evidence/03-supabase/04-supabase-url-v1.1.0.jpg) | ![Supabase logs](assets/evidence/03-supabase/05-supabase-logs.png) |
 | Railway | ![Railway deployments](assets/evidence/04-railway/01-railway-deployments-v1.0.0-y-v1.1.0.png) | ![Railway public URL v1.0.0](assets/evidence/04-railway/02-railway-url-8fields-v1.0.0.jpg) | ![Railway 8 fields v1.0.0](assets/evidence/04-railway/02-railway-url-8fields-v1.0.0.jpg) | ![Railway diff v1.1.0](assets/evidence/04-railway/03-railway-diff-app-config-v1.1.0.png) | ![Railway redeploy v1.1.0](assets/evidence/04-railway/04-railway-url-8fields-v1.1.0.jpg) | ![Railway logs](assets/evidence/04-railway/05-railway-deploy-logs-v1.1.0.png) |
@@ -580,7 +580,13 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 
 ### 6.2 Detailed Captions
 
-**Figure 1. DigitalOcean App Platform.** [INSERT SCREENSHOT: successful deployment, public URL, page with all 8 fields, `v1.0.0` → `v1.1.0` source change, redeployment, verification and logs.]
+**Figure 1. DigitalOcean App Platform.** Initial Production deployment (`octopus-app`, `$0.00/mo` Static Site, `v1.0.0`), public URL `https://octopus-app-levwf.ondigitalocean.app` displaying all 8 mandatory fields (`v1.0.0`), GitHub commit `e8b4e93` diff (`v1.0.0` → `v1.1.0`), redeployed `v1.1.0` page at the same public URL, and App Platform Build Logs (`Uploaded 7 files`, `build complete`).
+
+![DigitalOcean deploy success v1.0.0](assets/evidence/01-digitalocean/01-digitalocean-deploy-success-v1.0.0.jpg)
+![DigitalOcean public URL and 8 fields v1.0.0](assets/evidence/01-digitalocean/02-digitalocean-url-8fields-v1.0.0.jpg)
+![DigitalOcean source change v1.0.0 to v1.1.0](assets/evidence/01-digitalocean/03-digitalocean-diff-v1.1.0.png)
+![DigitalOcean public URL and 8 fields v1.1.0](assets/evidence/01-digitalocean/04-digitalocean-url-8fields-v1.1.0.jpg)
+![DigitalOcean build and deploy logs v1.1.0](assets/evidence/01-digitalocean/05-digitalocean-deploy-logs-v1.1.0.jpg)
 
 **Figure 2. Vercel.** [INSERT SCREENSHOT: successful Production deployment from `main`, `*.vercel.app` URL, page with all 8 fields at `v1.0.0`, `config.js` version change, automatic redeployment, page at `v1.1.0`, and build logs.]
 
@@ -805,7 +811,7 @@ Replace `[PENDING]` with the real single Production URL for each platform before
 
 | Platform | URL | Command | Expected evidence |
 |---|---|---|---|
-| DigitalOcean App Platform | https://octopus-app-levwf.ondigitalocean.app | `curl -i https://octopus-app-levwf.ondigitalocean.app` | `HTTP/2 200`, `Hello World!`, 8 fields, `Group 5`, `v1.0.0` (verified) |
+| DigitalOcean App Platform | https://octopus-app-levwf.ondigitalocean.app | `curl -i https://octopus-app-levwf.ondigitalocean.app` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
 | Vercel | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields, `v1.0.0`/`v1.1.0` |
 | Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | `curl -i "https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world?format=json"` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
 | Railway | https://paas-hello-world-uce-production.up.railway.app | `curl -i https://paas-hello-world-uce-production.up.railway.app/api/info` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |

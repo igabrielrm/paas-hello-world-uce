@@ -13,16 +13,16 @@
 > Canonical reference: `../shared/group-data.json`
 
 ## Section 5.4 validation milestones
-- [ ] 1. Successful application deployment
-- [ ] 2. Access the application via a public URL
-- [ ] 3. Display of the message `Hello World!` with the 8 required fields
-- [ ] 4. Modification of the source code (`v1.0.0` → `v1.1.0`)
-- [ ] 5. Execution of a new deployment (automatic on push to `main`)
-- [ ] 6. Verification of changes in the deployed application
+- [x] 1. Successful application deployment
+- [x] 2. Access the application via a public URL
+- [x] 3. Display of the message `Hello World!` with the 8 required fields
+- [x] 4. Modification of the source code (`v1.0.0` → `v1.1.0`)
+- [x] 5. Execution of a new deployment (automatic on push to `main`)
+- [x] 6. Verification of changes in the deployed application
 
 ## Required screenshots / evidence (5 combined frames for Section 6)
-- [ ] 1. Deployment success screen (`v1.0.0`)
-- [ ] 2. Public URL in browser showing all 8 fields (`v1.0.0`)
-- [ ] 3. Source code change diff/commit (`v1.0.0` → `v1.1.0`)
-- [ ] 4. Redeploy / public URL showing `v1.1.0`
-- [ ] 5. Execution/deployment logs
+- [x] 1. Deployment success screen (`v1.0.0`)
+- [x] 2. Public URL in browser showing all 8 fields (`v1.0.0`)
+- [x] 3. Source code change diff/commit (`v1.0.0` → `v1.1.0`)
+- [x] 4. Redeploy / public URL showing `v1.1.0`
+- [x] 5. Execution/deployment logs
