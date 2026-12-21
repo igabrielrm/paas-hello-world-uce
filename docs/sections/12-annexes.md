@@ -26,7 +26,7 @@ Replace `[PENDING]` with the real single Production URL for each platform before
 | Netlify | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
 | Heroku | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | `curl -i [PENDING]/health && curl -i [PENDING]/api/info` | `200 OK`, `status: "UP"`, 8 fields, version |
-| AWS Amplify | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| AWS Amplify | https://paas-hello-world-uce.amplify.app | `curl -i https://paas-hello-world-uce.amplify.app` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
 
 ### Annex C — Verification Commands
 

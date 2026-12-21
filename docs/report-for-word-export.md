@@ -433,36 +433,79 @@ Elastic Beanstalk fits teams that want managed deployment of web applications on
 ### 4.8 AWS Amplify
 
 **Responsible member:** Fernando Santiago Lincango Callatasig  
-**Status:** [TO COMPLETE: Fernando Santiago Lincango Callatasig]
+**Status:** Deployed (`v1.1.0`) — https://paas-hello-world-uce.amplify.app
 
 #### What is it?
 
-[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+AWS Amplify is a fully managed full-stack web and mobile application platform provided by Amazon Web Services (AWS). It combines **Amplify Hosting** (managed CI/CD, global CDN delivery, HTTPS, and server-side rendering compute) with backend building blocks such as authentication (Amazon Cognito), APIs (AWS AppSync / GraphQL or REST), file storage (Amazon S3), and serverless functions (AWS Lambda).
+
+- **Cloud service model:** Platform as a Service (PaaS) / Frontend & Full-Stack Cloud built on top of AWS managed infrastructure (CloudFront CDN, S3, Lambda, Cognito, AppSync).
+- **Purpose and main features:** Rapidly build, deploy, and host static single-page applications (SPAs), server-side rendered (SSR) web apps, and cross-platform mobile backends from a Git repository with minimal operational overhead.
+- **Supported languages and frameworks:** JavaScript and TypeScript (primary for web), HTML/CSS static sites, plus mobile/cross-platform SDKs (iOS/Swift, Android/Kotlin, Flutter, React Native). Supported web frameworks include React, Next.js, Vue, Nuxt, Angular, Svelte, Astro, and plain static sites.
+- **Core services:** Amplify Hosting (Git-based CI/CD and CloudFront CDN), Amplify Gen 2 / Backend (TypeScript-first infrastructure definition), Auth (Cognito), Data/API (AppSync + DynamoDB), and Storage (S3).
 
 #### How does it work?
 
-[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+- **Architecture:** AWS Amplify Hosting connects directly to a Git repository (such as GitHub). On each push to the configured branch (`main`), Amplify spins up a managed build container, executes the build specification (`amplify.yml`), packages the build artifacts, and distributes them globally through Amazon CloudFront with managed TLS/HTTPS certificates.
+- **Infrastructure management and scalability:** Developers do not provision EC2 instances, load balancers, or web servers. Static assets scale automatically via the global CDN, while SSR workloads (e.g., Next.js) run on managed serverless compute that scales with incoming request volume.
+- **Git integration and monorepo support:** Amplify natively integrates with GitHub, GitLab, Bitbucket, and AWS CodeCommit. For monorepos, Amplify uses the **`appRoot`** property in `amplify.yml` (matched by the `AMPLIFY_MONOREPO_APP_ROOT` environment variable in the Amplify Console) so a single repository can deploy an isolated subfolder (`08-aws-amplify/`).
+- **Environment variables and security:** Runtime and build-time environment variables are managed inside the Amplify Console rather than committed to source control. Traffic is served over HTTPS by default, access control can integrate with AWS IAM and Amazon Cognito, and custom headers/redirects can be configured for security hardening.
+- **CI/CD:** Every push to `main` automatically triggers a new build, deployment, and atomic publish in the single Production environment. Build phases (`preBuild`, `build`, `artifacts`, `cache`) are declared in `amplify.yml`.
+- **Free/paid plans and costs:** Under the AWS Free Tier (first 12 months for new AWS accounts), Amplify Hosting provides **1,000 build minutes/month**, **5 GB** hosting storage/month, and **15 GB** data transfer served/month, plus **500,000** SSR requests/month and **100 GB-hours** SSR compute duration/month. Beyond the free tier, standard pay-as-you-go rates apply: approximately **$0.01/build minute** (standard build instance), **$0.023/GB-month** hosting storage, **$0.15/GB** data served, **$0.30/million** SSR requests, and **$0.20/GB-hour** SSR duration. AWS also offers fixed monthly plans (Basic at $0, Pro, and Pro Plus) with included allowances. Costs may vary slightly by AWS Region; verify current rates on the official AWS Amplify Pricing page.
+- **Advantages:** Fast Git-to-URL workflow; native global CDN and HTTPS; straightforward monorepo support via `appRoot`; tight integration with the AWS ecosystem (Cognito, S3, AppSync, DynamoDB, CloudWatch); zero server patching required for static and SSR frontends.
+- **Disadvantages:** Tighter coupling to AWS IAM/account billing; pay-as-you-go bandwidth and build minutes can grow if traffic or build frequency spikes; less suitable as a direct host for long-running traditional monoliths (e.g., persistent Java/Spring Boot servers) compared to Elastic Beanstalk, Railway, or Docker containers.
 
 #### Who uses this platform?
 
-[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+AWS Amplify is used across enterprise retail, consumer media, academic research, startups, and production SaaS teams that need rapid web/mobile delivery backed by AWS infrastructure.
+
+Three documented real-world use cases (from official AWS sources):
+
+1. **Neiman Marcus (Luxury Retail — "Connect" Digital Selling App):** Neiman Marcus used AWS Amplify with a serverless architecture to build and launch its digital clienteling and selling application (*Connect*) for sales associates during the COVID-19 pandemic. According to the official AWS case study, Amplify helped accelerate speed to market by **at least 50%** and reduced build costs by **90%** compared to traditional methods, enabling secure authentication, GraphQL subscriptions, and elastic scaling. Source: [AWS Solutions Case Studies — Neiman Marcus](https://aws.amazon.com/solutions/case-studies/neiman-marcus/).
+2. **Amazon Music (Streaming Media — Unified Cloud Queue):** Amazon Music built its centralized **Cloud Queue** experience using AWS Amplify (including Amplify DataStore) and AWS AppSync to synchronize music queues across mobile and voice devices at scale. The solution provides low-latency bidirectional synchronization and seamless offline playback recovery when users move in and out of network connectivity. Source: [AWS Front-End Web & Mobile Blog — Amazon Music](https://aws.amazon.com/blogs/mobile/amazon-music-unifies-music-queuing-at-scale-using-aws-appsync-and-aws-amplify/).
+3. **University of Calgary (Academic Health Research — ResearchAlly):** The University of Calgary's *ResearchAlly* initiative uses AWS Amplify alongside Amazon DynamoDB, Amazon Cognito, and AWS IAM to power decentralized mobile health research. The platform enables researchers to rapidly build and redeploy cross-platform mobile and web apps to securely collect millions of real-world health data points from remote participants. Source: [AWS Solutions Case Studies / Healthcare — University of Calgary ResearchAlly](https://aws.amazon.com/solutions/case-studies/).
+
+**Applicability:** Strong fit for **frontend hosting** (static sites, React, Next.js, Angular, Vue), **academic prototypes** (minimal setup and generous 12-month free tier), and **serverless full-stack production apps** integrated with AWS services. For a traditional Java/Spring Boot backend, AWS Elastic Beanstalk or EC2 remains a more direct fit, while Amplify can cleanly host the companion frontend.
 
 #### How is deployment carried out?
 
-[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots. Include the `appRoot` monorepo setting.]
+The following 12 steps document the monorepo subfolder deployment of `08-aws-amplify/` using a single Production environment (`main`):
 
-1. Creating and setting up an account.
-2. Creation of a project (Amplify app).
-3. Repository configuration on GitHub.
-4. Linking the repository to the platform.
-5. Runtime environment configuration.
-6. Configuration of dependencies and environment variables.
-7. Build process configuration (`amplify.yml`).
-8. Execution of the deployment process.
-9. Retrieving the public URL.
-10. Verification of the application's operation.
-11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
-12. Viewing execution logs.
+1. **Creating and setting up an account:** Register or sign in to an AWS account and open the **AWS Amplify Console** in the chosen AWS Region (e.g., `us-east-1`).
+2. **Creation of a project (Amplify app):** Choose **Host web app** (or **Create new app** → **Deploy an app**), selecting **GitHub** as the repository provider rather than the default starter template.
+   - *Note:* Creating the account and launching Amplify's built-in "frontend" starter button deploys the default `suggested-starter-postcard` demo app, not the group's Hello World repository. Connecting the GitHub monorepo replaces that with the required 8-field app.
+3. **Repository configuration on GitHub:** Confirm that the monorepo `igabrielrm/paas-hello-world-uce` contains the clean static application under `08-aws-amplify/` (`index.html`, `styles.css`, `config.js`, `app.js`, and `amplify.yml`) on the `main` branch.
+4. **Linking the repository to the platform:** Authorize AWS Amplify to access GitHub, select the repository and the single Production branch `main`.
+   - *Monorepo fork note:* Because GitHub restricts GitHub App repository installation to the repository owner, Amplify was linked to the synced personal fork `Santy4lv/paas-hello-world-uce` (`main`), while all commits and documentation remain in the group's primary repository `igabrielrm/paas-hello-world-uce`.
+5. **Runtime environment configuration:** Because `08-aws-amplify/` is a pure static HTML/CSS/JS site with zero dependencies and no Node.js build step required, select **My app is a monorepo** and set the **App root** directory to `08-aws-amplify`. Amplify automatically assigns `AMPLIFY_MONOREPO_APP_ROOT=08-aws-amplify`.
+6. **Configuration of dependencies and environment variables:** No external npm packages and no secret environment variables are required. Verify that `AMPLIFY_MONOREPO_APP_ROOT` equals `08-aws-amplify` under **Hosting → Environment variables**. Do not store credentials or API keys in the repository.
+7. **Build process configuration (`amplify.yml`):** Use the monorepo build specification defining `appRoot: 08-aws-amplify`, a minimal no-op build phase, and `baseDirectory: .` exporting `index.html`, `styles.css`, `config.js`, and `app.js`.
+   ```yaml
+   version: 1
+   applications:
+     - appRoot: 08-aws-amplify
+       frontend:
+         phases:
+           build:
+             commands:
+               - echo "Static site — no build step required."
+         artifacts:
+           baseDirectory: .
+           files:
+             - index.html
+             - styles.css
+             - config.js
+             - app.js
+         cache:
+           paths: []
+   ```
+8. **Execution of the deployment process:** Review settings and click **Save and deploy**. Amplify provisions a build container, runs the **Provision → Build → Deploy → Verify** pipeline stages, and publishes the site to CloudFront.
+9. **Retrieving the public URL:** Once the status turns green (**Deployed**), copy the generated public HTTPS domain (`https://main.<app-id>.amplifyapp.com/`) from the Amplify Console **Overview** page.
+10. **Verification of the application's operation:** Open the public URL in a browser and verify that `Hello World!` and all 8 mandatory fields from `shared/group-data.json` are rendered in English with version **`v1.0.0`**. Capture the evidence screenshots.
+11. **Application update through a source code change (`v1.0.0` → `v1.1.0`):** Edit `version` from `"v1.0.0"` to `"v1.1.0"` in `08-aws-amplify/config.js` (and optionally update the static fallback text in `08-aws-amplify/index.html`). Commit with personal Git identity and push to `main`. Amplify detects the push and automatically triggers a redeployment. Verify `v1.1.0` is live at the same public URL.
+12. **Viewing execution logs:** Open the Amplify Console, select the `main` branch deployment, and click the latest build job to inspect the **Provision**, **Build**, **Deploy**, and **Verify** logs, confirming zero errors and successful artifact publication.
+
+> **Evidence checklist:** Capture all 6 required screenshots after connecting the monorepo: (1) Amplify deploy success screen, (2) public URL in browser, (3) page displaying all 8 fields at `v1.0.0`, (4) Git diff/commit changing `v1.0.0` → `v1.1.0`, (5) automatic redeploy showing `v1.1.0` live, and (6) Amplify build/execution logs.
 
 ## 5. Implementation and Deployment of Applications
 
@@ -479,7 +522,7 @@ The following table contains exactly one public URL per platform, all marked `[P
 | Netlify | [PENDING] | Pending |
 | Heroku | [PENDING] | Pending (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |
-| AWS Amplify | [PENDING] | Pending |
+| AWS Amplify | https://paas-hello-world-uce.amplify.app | Deployed (`08-aws-amplify/`, static `v1.1.0`) |
 
 ### 5.2 Monorepo Strategy
 
@@ -505,6 +548,10 @@ Minimal HTTP Edge Function (`supabase/functions/hello-world/index.ts`) running o
 
 Pure Node.js HTTP server (`server.js`) using only built-in `node:http`, `node:fs`, and `node:path` modules, matching the zero-dependency architecture of `07-aws-elastic-beanstalk/`. `app-config.json` is the single editable source of truth for the 8 mandatory fields. The server binds to `0.0.0.0` and `process.env.PORT` and exposes `GET /`, `GET /styles.css`, `GET /health`, and `GET /api/info`. Deployment uses **Root Directory = `04-railway`** on `main` in a single Production environment.
 
+#### AWS Amplify (`08-aws-amplify/`)
+
+Pure static site with zero dependencies and no build step, mirroring the minimal architecture of `02-vercel/`. `index.html` contains all 8 mandatory fields as static fallback text. `config.js` is the single editable source of truth (`version: "v1.0.0"`), `app.js` synchronizes the DOM, and `styles.css` provides a dark theme with AWS amber accents. `amplify.yml` documents the monorepo build specification with `appRoot: 08-aws-amplify`. Deployment connects GitHub (`main`, single Production environment) with `AMPLIFY_MONOREPO_APP_ROOT=08-aws-amplify`.
+
 ### 5.4 Special Platform Notes
 
 - **Supabase:** Supabase is a Backend as a Service (BaaS) rather than a general-purpose frontend/container PaaS. Therefore, the Hello World application is implemented as a **Supabase Edge Function HTTP endpoint** (`supabase/functions/hello-world/index.ts`) deployed with `--no-verify-jwt` so the public URL (`https://<project-ref>.supabase.co/functions/v1/hello-world`) can be verified directly in a browser without embedding API keys.
@@ -526,7 +573,7 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 | Netlify | [INSERT SCREENSHOT: Netlify deploy success] | [INSERT SCREENSHOT: Netlify public URL] | [INSERT SCREENSHOT: Netlify page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Netlify commit diff v1.1.0] | [INSERT SCREENSHOT: Netlify redeploy] | [INSERT SCREENSHOT: Netlify v1.1.0 + deploy logs] |
 | Heroku | [INSERT SCREENSHOT: Heroku deploy success] | [INSERT SCREENSHOT: Heroku public URL] | [INSERT SCREENSHOT: Heroku page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Heroku commit diff v1.1.0] | [INSERT SCREENSHOT: Heroku subtree redeploy] | [INSERT SCREENSHOT: Heroku v1.1.0 + heroku logs] |
 | AWS Elastic Beanstalk | [INSERT SCREENSHOT: EB environment Green/Ok] | [INSERT SCREENSHOT: EB public CNAME] | [INSERT SCREENSHOT: EB page with 8 fields v1.0.0] | [INSERT SCREENSHOT: EB app-config.json change v1.1.0] | [INSERT SCREENSHOT: GitHub Actions + EB version update] | [INSERT SCREENSHOT: EB v1.1.0 + CloudWatch/Actions logs] |
-| AWS Amplify | [INSERT SCREENSHOT: Amplify build success] | [INSERT SCREENSHOT: Amplify public URL] | [INSERT SCREENSHOT: Amplify page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Amplify commit diff v1.1.0] | [INSERT SCREENSHOT: Amplify redeploy] | [INSERT SCREENSHOT: Amplify v1.1.0 + build logs] |
+| AWS Amplify | ![Amplify deploy success v1.0.0](assets/evidence/08-aws-amplify/01-amplify-deploy-success-v1.0.0.png) | ![Amplify public URL v1.0.0](assets/evidence/08-aws-amplify/02-amplify-public-url-8fields-v1.0.0.jpg) | ![Amplify 8 fields v1.0.0](assets/evidence/08-aws-amplify/02-amplify-public-url-8fields-v1.0.0.jpg) | ![Amplify diff v1.1.0](assets/evidence/08-aws-amplify/03-amplify-diff-v1.1.0.png) | ![Amplify redeploy v1.1.0](assets/evidence/08-aws-amplify/04-amplify-redeploy-success-v1.1.0.png) | ![Amplify v1.1.0](assets/evidence/08-aws-amplify/05-amplify-public-url-8fields-v1.1.0.jpg) ![Amplify access logs](assets/evidence/08-aws-amplify/06-amplify-access-logs.png) |
 
 ### 6.2 Detailed Captions
 
@@ -556,7 +603,14 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 
 **Figure 7. AWS Elastic Beanstalk.** [INSERT SCREENSHOT: GitHub Actions workflow success, single healthy EB environment, CNAME URL, page with all 8 fields at `v1.0.0`, `app-config.json` change, new EB application version, `/health` and `/api/info` at `v1.1.0`, CloudWatch/Actions logs.]
 
-**Figure 8. AWS Amplify.** [INSERT SCREENSHOT: successful build with `appRoot` subfolder, public URL, page with all 8 fields, source change, redeployment, updated page and build logs.]
+**Figure 8. AWS Amplify.** Production deployment (`fa8k9t14nn`, `v1.0.0`) from monorepo subfolder `08-aws-amplify`, public URL `https://paas-hello-world-uce.amplify.app` displaying all 8 mandatory fields (`v1.0.0`), GitHub commit `383b116` diff (`v1.0.0` → `v1.1.0`), automatic redeployment (`1l9kadax4k`, `v1.1.0`, Active), verified `v1.1.0` page, and CloudWatch access logs (`GET /app.js` 304, `GET /styles.css` 200).
+
+![Amplify deploy success v1.0.0](assets/evidence/08-aws-amplify/01-amplify-deploy-success-v1.0.0.png)
+![Amplify public URL and 8 fields v1.0.0](assets/evidence/08-aws-amplify/02-amplify-public-url-8fields-v1.0.0.jpg)
+![Amplify source change v1.0.0 to v1.1.0](assets/evidence/08-aws-amplify/03-amplify-diff-v1.1.0.png)
+![Amplify automatic redeployment v1.1.0](assets/evidence/08-aws-amplify/04-amplify-redeploy-success-v1.1.0.png)
+![Amplify public URL and 8 fields v1.1.0](assets/evidence/08-aws-amplify/05-amplify-public-url-8fields-v1.1.0.jpg)
+![Amplify CloudWatch access logs](assets/evidence/08-aws-amplify/06-amplify-access-logs.png)
 
 ## 7. Comparative Matrix
 
@@ -564,24 +618,24 @@ The matrix uses the exact 18 criteria required by the assignment. Vercel and AWS
 
 | No. | Criterion | DigitalOcean App Platform | Vercel | Supabase | Railway | Netlify | Heroku | AWS Elastic Beanstalk | AWS Amplify |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Cloud service model | [TO COMPLETE] | PaaS / Frontend Cloud with serverless functions | BaaS (Managed Postgres) with Serverless Edge Functions | Container-based PaaS with managed databases | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | [TO COMPLETE] |
-| 2 | Supported programming languages | [TO COMPLETE] | JS/TS primary; static HTML/CSS/JS; framework builds | TypeScript, JavaScript (Deno Edge Functions); SQL/PLpgSQL | Node.js, Python, Java, Go, Rust, Ruby, PHP, Docker | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | [TO COMPLETE] |
-| 3 | Supported frameworks | [TO COMPLETE] | Next.js, React, Astro, Angular, Vue, Svelte, static sites | Deno runtime (Edge Functions); SDKs for React, Next.js, Vue, Flutter | Framework-agnostic (Express, Spring Boot, FastAPI, Next.js, Docker) | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | [TO COMPLETE] |
-| 4 | Availability and limitations of the free plan | [TO COMPLETE] | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | Free tier: 500K Edge Function invocations/mo, 500 MB DB; pauses after 7 days idle | Free tier: $5/mo usage credit, 1 project, up to 3 services; sleeps when idle | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
-| 5 | Implementation costs | [TO COMPLETE] | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | $0 Free; Pro $25/mo (2M invocations, $2/1M extra) | $0 Free ($5 credit); Hobby $5/mo ($5 credit); Pro $20/mo + usage | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
-| 6 | Integration with GitHub | [TO COMPLETE] | Native import and push-to-deploy from `main` | GitHub Actions CLI deploy (`supabase functions deploy`) & branching (Pro) | Native GitHub integration with `Root Directory` monorepo support | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | [TO COMPLETE] |
-| 7 | CI/CD support | [TO COMPLETE] | Native Git-driven deployments | CLI deploy or GitHub Actions (`supabase/setup-cli`) | Native automatic build and deploy on push to `main` | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | [TO COMPLETE] |
-| 8 | Easy setup and deployment | [TO COMPLETE] | Very high (Root Directory + Deploy) | High (CLI login, link, `supabase functions deploy`) | Very high (import repo, set Root Directory, generate domain) | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | [TO COMPLETE] |
-| 9 | Frontend application compatibility | [TO COMPLETE] | Excellent (static/CDN/frameworks) | Limited (primarily BaaS; Edge Functions can return HTML/JSON) | Good (serves Node/static/Next.js, though backend-focused) | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | [TO COMPLETE] |
-| 10 | Backend application support | [TO COMPLETE] | Serverless functions; not long-running servers | Serverless Edge Functions (Deno) + Postgres/Auth/Storage; no long-running JVM | Excellent (long-running Node.js, Spring Boot, Python, Docker) | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | [TO COMPLETE] |
-| 11 | Database support | [TO COMPLETE] | Managed integrations; not VM-hosted DB | Native managed PostgreSQL (with `pgvector`, RLS, backups) | Built-in managed PostgreSQL, MySQL, Redis, MongoDB + volumes | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | [TO COMPLETE] |
-| 12 | Scalability | [TO COMPLETE] | Edge CDN + on-demand serverless/Fluid Compute | Auto-scaling Edge Functions; vertical DB compute scaling | Vertical CPU/RAM scaling + horizontal replicas | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | [TO COMPLETE] |
-| 13 | Deployment environment configuration | [TO COMPLETE] | Single Production environment from `main` | Single Production project/function (`hello-world`) | Single Production environment from `main` (`04-railway`) | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | [TO COMPLETE] |
-| 14 | Security | [TO COMPLETE] | HTTPS, isolated builds, headers, no secrets in repo | HTTPS, PostgreSQL RLS, JWT verification on functions, encrypted secrets | HTTPS/TLS proxy, isolated containers, private networking, usage caps | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | [TO COMPLETE] |
-| 15 | Log monitoring and visualization | [TO COMPLETE] | Deployment/build/runtime logs in dashboard | Edge Function Logs Explorer & `supabase functions logs` CLI | Real-time build, deploy, and HTTP runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | [TO COMPLETE] |
-| 16 | Advantages and disadvantages | [TO COMPLETE] | Fast delivery and low operations; reduced low-level control | Instant Postgres + Edge Functions; not for long-running monoliths | Simple monorepo backend + DBs; Free tier sleeps on idle | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | [TO COMPLETE] |
-| 17 | Technical limitations | [TO COMPLETE] | No custom Docker/long-running server as primary model | 150s–400s wall-clock / 2s CPU limit per Edge Function; Free pauses 7d | Free tier 0.5 GB RAM / 1 vCPU cap and idle sleep | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | [TO COMPLETE] |
-| 18 | Applicability to the final project of the course | [TO COMPLETE] | Strong for frontend (S3 frontend alternative currently used); backend fit limited | Complementary BaaS (Postgres/Storage/Edge Functions); not primary JVM host | Strong for backend services (Spring Boot/Node) and managed DBs | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | [TO COMPLETE] |
+| 1 | Cloud service model | [TO COMPLETE] | PaaS / Frontend Cloud with serverless functions | BaaS (Managed Postgres) with Serverless Edge Functions | Container-based PaaS with managed databases | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | PaaS / Full-Stack & Frontend Cloud on AWS managed services |
+| 2 | Supported programming languages | [TO COMPLETE] | JS/TS primary; static HTML/CSS/JS; framework builds | TypeScript, JavaScript (Deno Edge Functions); SQL/PLpgSQL | Node.js, Python, Java, Go, Rust, Ruby, PHP, Docker | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | JS/TS (primary), static HTML/CSS/JS, Swift, Kotlin, Dart (Flutter) |
+| 3 | Supported frameworks | [TO COMPLETE] | Next.js, React, Astro, Angular, Vue, Svelte, static sites | Deno runtime (Edge Functions); SDKs for React, Next.js, Vue, Flutter | Framework-agnostic (Express, Spring Boot, FastAPI, Next.js, Docker) | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | React, Next.js, Vue, Nuxt, Angular, Svelte, Astro, static sites, React Native |
+| 4 | Availability and limitations of the free plan | [TO COMPLETE] | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | Free tier: 500K Edge Function invocations/mo, 500 MB DB; pauses after 7 days idle | Free tier: $5/mo usage credit, 1 project, up to 3 services; sleeps when idle | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | Free tier (12 mo): 1,000 build min/mo, 5 GB storage, 15 GB served, 500K SSR req |
+| 5 | Implementation costs | [TO COMPLETE] | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | $0 Free; Pro $25/mo (2M invocations, $2/1M extra) | $0 Free ($5 credit); Hobby $5/mo ($5 credit); Pro $20/mo + usage | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | Pay-as-you-go after free tier (~$0.01/build min, $0.15/GB served, $0.023/GB-mo storage) |
+| 6 | Integration with GitHub | [TO COMPLETE] | Native import and push-to-deploy from `main` | GitHub Actions CLI deploy (`supabase functions deploy`) & branching (Pro) | Native GitHub integration with `Root Directory` monorepo support | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | Native GitHub integration with `appRoot` monorepo support |
+| 7 | CI/CD support | [TO COMPLETE] | Native Git-driven deployments | CLI deploy or GitHub Actions (`supabase/setup-cli`) | Native automatic build and deploy on push to `main` | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | Native Git-driven builds via `amplify.yml` (Provision, Build, Deploy, Verify) |
+| 8 | Easy setup and deployment | [TO COMPLETE] | Very high (Root Directory + Deploy) | High (CLI login, link, `supabase functions deploy`) | Very high (import repo, set Root Directory, generate domain) | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | High (GitHub connect + `appRoot: 08-aws-amplify` + `amplify.yml`) |
+| 9 | Frontend application compatibility | [TO COMPLETE] | Excellent (static/CDN/frameworks) | Limited (primarily BaaS; Edge Functions can return HTML/JSON) | Good (serves Node/static/Next.js, though backend-focused) | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | Excellent (static SPAs, SSR frameworks, global CloudFront CDN) |
+| 10 | Backend application support | [TO COMPLETE] | Serverless functions; not long-running servers | Serverless Edge Functions (Deno) + Postgres/Auth/Storage; no long-running JVM | Excellent (long-running Node.js, Spring Boot, Python, Docker) | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | Serverless via Amplify Backend (AppSync, Lambda, Cognito); not for long-running JVM |
+| 11 | Database support | [TO COMPLETE] | Managed integrations; not VM-hosted DB | Native managed PostgreSQL (with `pgvector`, RLS, backups) | Built-in managed PostgreSQL, MySQL, Redis, MongoDB + volumes | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | Integrated DynamoDB (via AppSync/Gen 2) and optional RDS/Postgres |
+| 12 | Scalability | [TO COMPLETE] | Edge CDN + on-demand serverless/Fluid Compute | Auto-scaling Edge Functions; vertical DB compute scaling | Vertical CPU/RAM scaling + horizontal replicas | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | Global CloudFront CDN auto-scaling + managed serverless SSR compute |
+| 13 | Deployment environment configuration | [TO COMPLETE] | Single Production environment from `main` | Single Production project/function (`hello-world`) | Single Production environment from `main` (`04-railway`) | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | Single Production environment from `main` (`AMPLIFY_MONOREPO_APP_ROOT=08-aws-amplify`) |
+| 14 | Security | [TO COMPLETE] | HTTPS, isolated builds, headers, no secrets in repo | HTTPS, PostgreSQL RLS, JWT verification on functions, encrypted secrets | HTTPS/TLS proxy, isolated containers, private networking, usage caps | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | Managed HTTPS/TLS, IAM roles, Cognito auth, env vars in console, custom headers |
+| 15 | Log monitoring and visualization | [TO COMPLETE] | Deployment/build/runtime logs in dashboard | Edge Function Logs Explorer & `supabase functions logs` CLI | Real-time build, deploy, and HTTP runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | Amplify Console build/deploy logs (Provision, Build, Deploy, Verify) + CloudWatch |
+| 16 | Advantages and disadvantages | [TO COMPLETE] | Fast delivery and low operations; reduced low-level control | Instant Postgres + Edge Functions; not for long-running monoliths | Simple monorepo backend + DBs; Free tier sleeps on idle | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | Easy Git/CDN/AWS ecosystem integration; AWS billing complexity & no long-running JVM |
+| 17 | Technical limitations | [TO COMPLETE] | No custom Docker/long-running server as primary model | 150s–400s wall-clock / 2s CPU limit per Edge Function; Free pauses 7d | Free tier 0.5 GB RAM / 1 vCPU cap and idle sleep | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | Free tier expires after 12 mo; metered bandwidth/builds; requires `appRoot` alignment |
+| 18 | Applicability to the final project of the course | [TO COMPLETE] | Strong for frontend (S3 frontend alternative currently used); backend fit limited | Complementary BaaS (Postgres/Storage/Edge Functions); not primary JVM host | Strong for backend services (Spring Boot/Node) and managed DBs | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | Strong for AWS-hosted frontend (CloudFront/CDN) alongside EB/EC2 backend |
 
 ## 8. Selection and Justification of the Platform for the Final Project
 
@@ -626,7 +680,7 @@ This section is a technical draft. It must be finalized after all 8 platform col
 7. [TO COMPLETE: Sebastián Ismael Escuntar Magno — conclusion for DigitalOcean App Platform.]
 8. **Supabase & Railway (Brayann Rodrigo Sango Pilapaña):** Supabase demonstrates how a BaaS platform can expose a public HTTP "Hello World" through Deno-based Edge Functions without provisioning servers, though it is best suited as a managed database/auth/function complement rather than a primary monolith host. Railway provides a fast, container-based PaaS workflow with native monorepo `Root Directory` support, automatic GitHub builds, and managed databases, making it well suited for long-running Node.js or Spring Boot backend services.
 9. [TO COMPLETE: Jhostin Anderson Molina Panchi — conclusions for Netlify and Heroku.]
-10. [TO COMPLETE: Fernando Santiago Lincango Callatasig — conclusion for AWS Amplify.]
+10. **AWS Amplify (Fernando Santiago Lincango Callatasig):** AWS Amplify simplifies static and SSR frontend hosting inside the AWS ecosystem through native GitHub CI/CD, global CloudFront CDN delivery, managed HTTPS, and monorepo subfolder deployment via `appRoot` (`08-aws-amplify/`). It is a strong alternative for hosting the course project's frontend within AWS, while long-running Java/Spring Boot backends remain better suited for Elastic Beanstalk or EC2.
 
 All conclusions must be reconciled with the final comparative matrix and the verified public URLs before submission.
 
@@ -707,9 +761,17 @@ Reference style: APA 7th edition. Official technical documentation is prioritize
 
 [TO COMPLETE: Jhostin Anderson Molina Panchi — add APA 7 references from official Heroku documentation. A paid Heroku plan is used.]
 
-### AWS Amplify
+### AWS Amplify (completed)
 
-[TO COMPLETE: Fernando Santiago Lincango Callatasig — add APA 7 references from official AWS Amplify documentation.]
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS Amplify pricing</em>. Retrieved December 21, 2026, from https://aws.amazon.com/amplify/pricing/</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>Deploying a monorepo — AWS Amplify Hosting</em>. Retrieved December 21, 2026, from https://docs.aws.amazon.com/amplify/latest/userguide/monorepo-configuration.html</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>Neiman Marcus case study — AWS Amplify</em>. Retrieved December 21, 2026, from https://aws.amazon.com/solutions/case-studies/neiman-marcus/</p>
+
+<p class="apa-ref">Amazon Web Services. (2022, September 21). <em>Amazon Music unifies music queuing at scale using AWS AppSync and AWS Amplify</em>. AWS Front-End Web &amp; Mobile Blog. Retrieved December 21, 2026, from https://aws.amazon.com/blogs/mobile/amazon-music-unifies-music-queuing-at-scale-using-aws-appsync-and-aws-amplify/</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS solutions case studies</em>. Retrieved December 21, 2026, from https://aws.amazon.com/solutions/case-studies/</p>
 
 [VERIFY OFFICIAL SOURCE/DATA: confirm URLs, page titles, and retrieval dates for all references before final submission.]
 
@@ -741,7 +803,7 @@ Replace `[PENDING]` with the real single Production URL for each platform before
 | Netlify | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
 | Heroku | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | `curl -i [PENDING]/health && curl -i [PENDING]/api/info` | `200 OK`, `status: "UP"`, 8 fields, version |
-| AWS Amplify | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| AWS Amplify | https://paas-hello-world-uce.amplify.app | `curl -i https://paas-hello-world-uce.amplify.app` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
 
 ### Annex C — Verification Commands
 
