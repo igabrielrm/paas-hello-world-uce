@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hello World PaaS deployment for Web Programming at Central University of Ecuador, deployed on Vercel." />
+  <title>Hello World! | Vercel | UCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="hero card">
+      <p class="eyebrow">Platform as a Service (PaaS) · Group Assignment</p>
+      <p class="badge" id="platform-badge">Vercel</p>
+      <h1 id="message">Hello World!</h1>
+      <p class="subtitle">Minimal static deployment for the Web Programming course.</p>
+      <div class="meta-row">
+        <span class="meta-pill">Version: <strong id="version">v1.0.0</strong></span>
+        <span class="meta-pill">Last updated: <strong id="last-updated">December 21, 2026</strong></span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="card-title">Institutional Information</h2>
+        <dl class="details">
+          <div class="detail-row">
+            <dt>University</dt>
+            <dd id="university">Central University of Ecuador (Universidad Central del Ecuador)</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Degree / Career</dt>
+            <dd id="career">Information Systems Engineering</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Subject</dt>
+            <dd id="subject">Web Programming</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Group</dt>
+            <dd id="group">[GROUP_NUMBER]</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Platform</dt>
+            <dd id="platform">Vercel</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Application version</dt>
+            <dd id="version-detail">v1.0.0</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Team Members</h2>
+        <p class="muted">Full names of the 5 group members:</p>
+        <ol class="members" id="members-list">
+          <li>Sebastián Ismael Escuntar Magno</li>
+          <li>Ioshua Gabriel Rosero Montaño</li>
+          <li>Brayann Rodrigo Sango Pilapaña</li>
+          <li>Jhostin Anderson Molina Panchi</li>
+          <li>Fernando Santiago Lincango Callatasig</li>
+        </ol>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Central University of Ecuador (UCE) · Faculty of Engineering and Applied Sciences · 2026</p>
+      <p class="footer-note">Single Production environment (<code>main</code>) · No secrets stored in this repository.</p>
+    </footer>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "project": {
+    "message": "Hello World!",
+    "version": "v1.0.0",
+    "lastUpdated": "December 21, 2026"
+  },
+  "institution": {
+    "university": "Central University of Ecuador (Universidad Central del Ecuador)",
+    "faculty": "Faculty of Engineering and Applied Sciences",
+    "career": "Information Systems Engineering",
+    "subject": "Web Programming",
+    "semester": "Seventh",
+    "course": "SI7-001",
+    "academicPeriod": "2026-2027",
+    "professor": "Eng. Juan Pablo Guevara Gordillo, MSc.",
+    "group": "[GROUP_NUMBER]",
+    "location": "Quito, Ecuador",
+    "submissionDate": "Monday, December 21, 2026 (16:00 ECT)"
+  },
+  "teamMembers": [
+    {
+      "number": 1,
+      "fullName": "Sebastián Ismael Escuntar Magno",
+      "platforms": ["01-digitalocean"]
+    },
+    {
+      "number": 2,
+      "fullName": "Ioshua Gabriel Rosero Montaño",
+      "github": "igabrielrm",
+      "platforms": ["02-vercel", "07-aws-elastic-beanstalk"]
+    },
+    {
+      "number": 3,
+      "fullName": "Brayann Rodrigo Sango Pilapaña",
+      "platforms": ["03-supabase", "04-railway"]
+    },
+    {
+      "number": 4,
+      "fullName": "Jhostin Anderson Molina Panchi",
+      "platforms": ["05-netlify", "06-heroku"]
+    },
+    {
+      "number": 5,
+      "fullName": "Fernando Santiago Lincango Callatasig",
+      "platforms": ["08-aws-amplify"]
+    }
+  ],
+  "platforms": [
+    { "number": 1, "name": "DigitalOcean App Platform", "folder": "01-digitalocean", "responsible": "Sebastián Ismael Escuntar Magno" },
+    { "number": 2, "name": "Vercel", "folder": "02-vercel", "responsible": "Ioshua Gabriel Rosero Montaño" },
+    { "number": 3, "name": "Supabase", "folder": "03-supabase", "responsible": "Brayann Rodrigo Sango Pilapaña" },
+    { "number": 4, "name": "Railway", "folder": "04-railway", "responsible": "Brayann Rodrigo Sango Pilapaña" },
+    { "number": 5, "name": "Netlify", "folder": "05-netlify", "responsible": "Jhostin Anderson Molina Panchi" },
+    { "number": 6, "name": "Heroku", "folder": "06-heroku", "responsible": "Jhostin Anderson Molina Panchi" },
+    { "number": 7, "name": "AWS Elastic Beanstalk", "folder": "07-aws-elastic-beanstalk", "responsible": "Ioshua Gabriel Rosero Montaño" },
+    { "number": 8, "name": "AWS Amplify", "folder": "08-aws-amplify", "responsible": "Fernando Santiago Lincango Callatasig" }
+  ]
+}

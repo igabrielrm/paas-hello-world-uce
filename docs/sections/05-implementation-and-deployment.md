@@ -1,0 +1,38 @@
+## 5. Implementation and Deployment of Applications
+
+### 5.1 Public URLs (Section 7.3 Compliance)
+
+The following table contains exactly one public URL per platform, all marked `[PENDING]` until the group deploys each application. They must be verified before submission.
+
+| Platform | Public URL of "Hello World" | Deployment Status |
+|---|---|---|
+| DigitalOcean App Platform | [PENDING] | Pending |
+| Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
+| Supabase | [PENDING] | Pending |
+| Railway | [PENDING] | Pending |
+| Netlify | [PENDING] | Pending |
+| Heroku | [PENDING] | Pending (paid plan) |
+| AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |
+| AWS Amplify | [PENDING] | Pending |
+
+### 5.2 Monorepo Strategy
+
+The repository `paas-hello-world-uce/` is organized so that each platform deploys only its own subfolder. The canonical mandatory fields live in `shared/group-data.json`. The GitHub Actions workflow for Elastic Beanstalk sits at the repository root (`.github/workflows/deploy-eb.yml`) so it can package `07-aws-elastic-beanstalk/` precisely. Documentation is centralized under `docs/`, and report sections are split under `docs/sections/` so teammates can edit in parallel without Git conflicts.
+
+All eight implementations use a single deployment environment (`main` / Production). No QA/Preview branches or dual-environment configuration are used in this group delivery.
+
+### 5.3 Technical Overview of the Two Clean Applications
+
+#### Vercel (`02-vercel/`)
+
+Pure static site with zero dependencies and no build step. `index.html` contains all 8 mandatory fields as fallback text so verification is possible without JavaScript. `config.js` is the single editable source of truth; `app.js` synchronizes the DOM with that configuration; `styles.css` provides a sober dark theme with muted blue/slate accents. `vercel.json` is minimal and contains no secrets or unnecessary rewrites. Deployment uses **Root Directory = `02-vercel`** and automatic Production builds from `main`.
+
+#### AWS Elastic Beanstalk (`07-aws-elastic-beanstalk/`)
+
+Pure Node.js server using only built-in `node:http`, `node:fs`, and `node:path`. `package.json` declares Node >= 20 and `start`/`check` scripts. `app-config.json` is the single source of truth for the 8 mandatory fields. `server.js` performs server-side rendering for `GET /`, serves `GET /styles.css`, exposes `GET /health` (`status: "UP"`) and `GET /api/info` (8 fields plus `nodeVersion`, `uptimeSeconds`, `timestamp`), and provides clean 404/500 handling. `.ebignore` excludes docs, secrets, and local artifacts. Deployment is automated through the root GitHub Actions workflow.
+
+### 5.4 Special Platform Notes
+
+- **Supabase:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — HTTP Edge Function justification and public endpoint].
+- **Heroku:** A **paid Heroku plan will be used** for this assignment. The monorepo is deployed with `git subtree push --prefix 06-heroku heroku main`, using `main` as the only environment. No alternative platform is considered.
+- **AWS cost control:** Keep one EB environment; after grading, review and clean up AWS resources and paid-platform usage.

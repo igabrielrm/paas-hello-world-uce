@@ -1,0 +1,14 @@
+## 9. Conclusions
+
+1. The eight-platform research exercise shows that the label "PaaS" covers different abstraction levels: fully managed frontend clouds (Vercel), AWS resource orchestration (Elastic Beanstalk), BaaS with HTTP functions (Supabase), managed hosting with serverless add-ons, and Git-driven application platforms.
+2. The clean implementations demonstrate that the eight mandatory fields can be displayed consistently from a single canonical source (`shared/group-data.json`) while each platform keeps its own minimal deployment folder.
+3. Vercel provides the fastest path from GitHub `main` to a public Production URL, with automatic HTTPS/CDN and no dependency overhead for the static app in `02-vercel/`.
+4. AWS Elastic Beanstalk provides a higher-control PaaS model: GitHub Actions packages the Node.js app, stores the bundle in S3, registers an application version, and updates one environment. The cost responsibility remains with the AWS resources used.
+5. A single deployment environment per platform satisfies the assignment rule and simplifies verification; no QA/Preview or dual-environment configuration is required.
+6. The Section 5.4 update cycle is reproducible by changing one version line (`v1.0.0` → `v1.1.0`) in either `config.js` or `app-config.json`, pushing to `main`, and verifying the new public output.
+7. [TO COMPLETE: Sebastián Ismael Escuntar Magno — conclusion for DigitalOcean App Platform.]
+8. [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — conclusions for Supabase and Railway.]
+9. [TO COMPLETE: Jhostin Anderson Molina Panchi — conclusions for Netlify and Heroku.]
+10. [TO COMPLETE: Fernando Santiago Lincango Callatasig — conclusion for AWS Amplify.]
+
+All conclusions must be reconciled with the final comparative matrix and the verified public URLs before submission.

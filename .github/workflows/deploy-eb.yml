@@ -1,0 +1,130 @@
+name: Deploy 07-aws-elastic-beanstalk to AWS Elastic Beanstalk
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "07-aws-elastic-beanstalk/**"
+      - ".github/workflows/deploy-eb.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eb-single-environment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Package and deploy to EB (single environment)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required configuration
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION || secrets.AWS_REGION || 'us-east-1' }}
+          EB_S3_BUCKET: ${{ secrets.EB_S3_BUCKET }}
+          EB_APPLICATION_NAME: ${{ vars.EB_APPLICATION_NAME || secrets.EB_APPLICATION_NAME }}
+          EB_ENVIRONMENT_NAME: ${{ vars.EB_ENVIRONMENT_NAME || secrets.EB_ENVIRONMENT_NAME }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY EB_S3_BUCKET EB_APPLICATION_NAME EB_ENVIRONMENT_NAME; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error title=Missing configuration::${name} is required (GitHub Secret/Variable)."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          echo "AWS_REGION=${AWS_REGION}" >> "$GITHUB_ENV"
+          echo "EB_S3_BUCKET=${EB_S3_BUCKET}" >> "$GITHUB_ENV"
+          echo "EB_APPLICATION_NAME=${EB_APPLICATION_NAME}" >> "$GITHUB_ENV"
+          echo "EB_ENVIRONMENT_NAME=${EB_ENVIRONMENT_NAME}" >> "$GITHUB_ENV"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Read app version and build bundle
+        id: package
+        run: |
+          set -euo pipefail
+          APP_VERSION=$(node -p "require('./07-aws-elastic-beanstalk/app-config.json').version")
+          SHORT_SHA="${GITHUB_SHA::7}"
+          VERSION_LABEL="hello-world-eb-${APP_VERSION}-${SHORT_SHA}"
+          ZIP_NAME="hello-world-eb-${APP_VERSION}-${SHORT_SHA}.zip"
+          echo "app_version=${APP_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version_label=${VERSION_LABEL}" >> "$GITHUB_OUTPUT"
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+
+          cd 07-aws-elastic-beanstalk
+          zip -r "../${ZIP_NAME}" . \
+            -x "README.md" \
+            -x "CHECKLIST.md" \
+            -x "node_modules/*" \
+            -x "node_modules/**" \
+            -x "*.env*" \
+            -x "*.zip" \
+            -x ".DS_Store"
+          cd ..
+          ls -lh "${ZIP_NAME}"
+          echo "Bundle created: ${ZIP_NAME}"
+
+      - name: Upload bundle to S3
+        run: |
+          set -euo pipefail
+          aws s3 cp "${{ steps.package.outputs.zip_name }}" \
+            "s3://${EB_S3_BUCKET}/eb-deployments/${{ steps.package.outputs.zip_name }}"
+
+      - name: Register EB application version
+        run: |
+          set -euo pipefail
+          LABEL="${{ steps.package.outputs.version_label }}"
+          # If the version label already exists (e.g., rerun), reuse it.
+          if aws elasticbeanstalk describe-application-versions \
+            --application-name "${EB_APPLICATION_NAME}" \
+            --version-labels "${LABEL}" \
+            --query "ApplicationVersions[0].VersionLabel" \
+            --output text | grep -q "^${LABEL}$"; then
+            echo "Application version ${LABEL} already exists. Reusing it."
+          else
+            aws elasticbeanstalk create-application-version \
+              --application-name "${EB_APPLICATION_NAME}" \
+              --version-label "${LABEL}" \
+              --source-bundle "S3Bucket=${EB_S3_BUCKET},S3Key=eb-deployments/${{ steps.package.outputs.zip_name }}" \
+              --process
+          fi
+
+      - name: Deploy to the single EB environment
+        run: |
+          set -euo pipefail
+          aws elasticbeanstalk update-environment \
+            --environment-name "${EB_ENVIRONMENT_NAME}" \
+            --version-label "${{ steps.package.outputs.version_label }}"
+
+      - name: Wait for environment health
+        run: |
+          set -euo pipefail
+          echo "Waiting for environment to become Ready/Green..."
+          aws elasticbeanstalk wait environment-updated \
+            --environment-names "${EB_ENVIRONMENT_NAME}"
+          aws elasticbeanstalk describe-environments \
+            --environment-names "${EB_ENVIRONMENT_NAME}" \
+            --query "Environments[0].{Name:EnvironmentName,Status:Status,Health:Health,HealthStatus:HealthStatus,Version:VersionLabel,URL:CNAME}" \
+            --output table

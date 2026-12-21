@@ -1,0 +1,17 @@
+{
+  "message": "Hello World!",
+  "university": "Central University of Ecuador (Universidad Central del Ecuador)",
+  "career": "Information Systems Engineering",
+  "subject": "Web Programming",
+  "group": "[GROUP_NUMBER]",
+  "members": [
+    "Sebastián Ismael Escuntar Magno",
+    "Ioshua Gabriel Rosero Montaño",
+    "Brayann Rodrigo Sango Pilapaña",
+    "Jhostin Anderson Molina Panchi",
+    "Fernando Santiago Lincango Callatasig"
+  ],
+  "platform": "AWS Elastic Beanstalk",
+  "version": "v1.0.0",
+  "lastUpdated": "December 21, 2026"
+}

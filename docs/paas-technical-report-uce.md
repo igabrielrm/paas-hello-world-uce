@@ -1,0 +1,673 @@
+# Technical Report: Research, Implementation, and Deployment of Web Applications Using Platform as a Service (PaaS)
+
+<div class="cover" data-cover="true">
+
+<p class="cover-top">Central University of Ecuador (Universidad Central del Ecuador)</p>
+<p class="cover-faculty">Faculty of Engineering and Applied Sciences</p>
+<p class="cover-degree">Degree in Information Systems Engineering</p>
+
+<h1 class="cover-title">Technical Report:<br />Research, Implementation, and Deployment of Web Applications Using Platform as a Service (PaaS)</h1>
+
+<p class="cover-group">Group: [GROUP_NUMBER]</p>
+
+<table class="cover-meta">
+  <tbody>
+    <tr><th>Subject</th><td>Web Programming</td></tr>
+    <tr><th>Semester</th><td>Seventh</td></tr>
+    <tr><th>Course</th><td>SI7-001</td></tr>
+    <tr><th>Academic Period</th><td>2026-2027</td></tr>
+    <tr><th>Professor</th><td>Eng. Juan Pablo Guevara Gordillo, MSc.</td></tr>
+    <tr><th>Delivery</th><td>Monday, December 21, 2026 (16:00 ECT)</td></tr>
+    <tr><th>Location</th><td>Quito, Ecuador</td></tr>
+  </tbody>
+</table>
+
+<h2 class="cover-members-title">Group Members</h2>
+<ol class="cover-members">
+  <li>Sebastián Ismael Escuntar Magno</li>
+  <li>Ioshua Gabriel Rosero Montaño</li>
+  <li>Brayann Rodrigo Sango Pilapaña</li>
+  <li>Jhostin Anderson Molina Panchi</li>
+  <li>Fernando Santiago Lincango Callatasig</li>
+</ol>
+
+</div>
+
+## 1. Introduction
+
+This report documents the research, implementation, and deployment of a minimal "Hello World" web application on eight cloud platforms, with emphasis on the Platform as a Service (PaaS) model. It was developed for the *Web Programming* course (SI7-001, Seventh Semester, academic period 2026-2027) at the Central University of Ecuador (Universidad Central del Ecuador), Faculty of Engineering and Applied Sciences.
+
+The assignment requires each group to investigate eight platforms, deploy one functional application per platform, and demonstrate a complete validation cycle: successful deployment, public access, display of the required information, a source-code change, redeployment, and verification of the change. A single deployment environment per platform (`main` / Production) is used for this delivery.
+
+The report is organized into 13 sections: institutional cover, introduction, objectives, conceptual framework, research on the eight platforms, implementation and deployment, graphical evidence, comparative matrix, final-project platform selection, conclusions, recommendations, references, and annexes. Official technical documentation is prioritized in the references, and all missing or unverified data are explicitly marked with `[GROUP_NUMBER]`, `[PENDING]`, `[TO COMPLETE]`, or `[VERIFY OFFICIAL SOURCE/DATA]` rather than invented.
+
+Two applications were written from scratch for this monorepo: a zero-dependency static site for Vercel (`02-vercel/`) and a zero-dependency Node.js HTTP server for AWS Elastic Beanstalk (`07-aws-elastic-beanstalk/`). Both display the eight mandatory fields in English and keep the version in a single editable source so the update/redeployment validation can be performed by changing `v1.0.0` to `v1.1.0`.
+
+## 2. Objectives
+
+### 2.1 General Objective
+
+To research, analyze, compare, and apply cloud service platforms—mainly under the Platform as a Service (PaaS) model—through the implementation and deployment of functional "Hello World" web applications, using a GitHub source repository, monorepo subfolder deployment strategies, and documented continuous integration/continuous deployment (CI/CD) mechanisms, in order to identify characteristics, advantages, limitations, and application possibilities for software project development.
+
+### 2.2 Specific Objectives
+
+1. Define and contrast PaaS with Infrastructure as a Service (IaaS), Backend as a Service (BaaS), Serverless computing, and managed hosting, including an operational responsibility table.
+2. Research the eight assigned platforms: DigitalOcean App Platform, Vercel, Supabase, Railway, Netlify, Heroku, AWS Elastic Beanstalk, and AWS Amplify.
+3. Document, for each platform, its definition, operation, target users, real use cases, and the complete deployment procedure in 12 steps.
+4. Implement a clean, dependency-light "Hello World" application that displays the eight mandatory fields in English for each platform.
+5. Deploy one single Production environment per platform from `main`, keeping all public URLs consolidated in one table.
+6. Validate each deployment through the six milestones of Section 5.4, including the `v1.0.0` → `v1.1.0` source change and redeployment.
+7. Build an 18-criterion × 8-platform comparative matrix and justify a final platform selection for the course project using technical, architectural, and economic criteria.
+8. Apply a no-secrets security policy and provide reproducible verification commands and evidence slots for instructor review.
+
+## 3. Conceptual Framework on Platform as a Service (PaaS)
+
+Cloud service models differ by the layer of responsibility transferred to the provider. Infrastructure as a Service (IaaS) delivers virtualized compute, storage, and networking; the customer still manages the operating system, runtime, web server, scaling, and patching. Platform as a Service (PaaS) removes that operational burden by providing a managed runtime and deployment pipeline: the customer supplies code and configuration, while the provider provisions and operates the underlying resources. Backend as a Service (BaaS) supplies managed backend capabilities (databases, authentication, storage, serverless functions) through APIs. Serverless computing (Function as a Service) executes discrete functions on demand with no server management by the customer. Managed hosting is the broadest category and can include static hosting or managed web servers with fewer platform abstractions.
+
+A single platform can combine models: Vercel is PaaS-oriented with integrated serverless functions and frontend cloud capabilities; Supabase is primarily BaaS with Edge Functions; AWS Elastic Beanstalk is PaaS on top of AWS IaaS resources; Netlify and AWS Amplify combine managed static hosting with serverless/back-end integrations.
+
+### 3.1 Operational Responsibility by Layer
+
+The following table adapts the operational responsibility comparison from the group's previous technical report and aligns it with the assignment's conceptual-framework requirement.
+
+| Layer | IaaS (AWS EC2) | AWS Elastic Beanstalk (PaaS) | Vercel (Frontend Cloud / PaaS) |
+|---|---|---|---|
+| Physical hardware and virtualization | Provider | Provider | Provider |
+| Operating system and patching | Customer | Shared (managed platform updates) | Platform |
+| Runtime / web server | Customer | Platform (selected runtime) | Platform (build runtime) |
+| Load balancing and routing | Customer | Platform-provisioned (ELB/ALB) | Platform (Edge Network) |
+| Automatic scaling | Customer | Shared (policies defined by customer) | Platform |
+| TLS certificates | Customer | Shared (ACM + load balancer) | Platform (automatic) |
+| Build and deployment | Customer | Shared (EB versions; pipeline configured by user) | Platform (Git-driven) |
+| Resource visibility and control | Full | Full (resources remain in the customer's AWS account) | Minimal (fully managed) |
+
+**Key takeaway.** Vercel maximizes abstraction and minimizes operational effort at the cost of low-level control. Elastic Beanstalk occupies an intermediate point: it automates provisioning and deployment while leaving AWS resources visible and configurable in the customer's account. Pure IaaS (EC2) offers maximum control with the full operational burden.
+
+[VERIFY OFFICIAL SOURCE/DATA: confirm current plan quotas, pricing, and feature names for each platform before final submission using the official sources listed in Section 11.]
+
+## 4. Research on the Eight Platforms
+
+### 4.1 DigitalOcean App Platform
+
+**Responsible member:** Sebastián Ismael Escuntar Magno  
+**Status:** [TO COMPLETE: Sebastián Ismael Escuntar Magno]
+
+#### What is it?
+
+[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+
+#### How does it work?
+
+[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+
+#### Who uses this platform?
+
+[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+
+#### How is deployment carried out?
+
+[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots.]
+
+1. Creating and setting up an account.
+2. Creation of a project.
+3. Repository configuration on GitHub.
+4. Linking the repository to the platform.
+5. Runtime environment configuration.
+6. Configuration of dependencies and environment variables.
+7. Build process configuration.
+8. Execution of the deployment process.
+9. Retrieving the public URL.
+10. Verification of the application's operation.
+11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
+12. Viewing execution logs.
+
+### 4.2 Vercel
+
+**Responsible member:** Ioshua Gabriel Rosero Montaño (`igabrielrm`)  
+**Application in this monorepo:** `02-vercel/` (clean static site, zero dependencies, no build step)
+
+#### What is it?
+
+Vercel is a cloud platform commonly described as a "Frontend Cloud" and classified here as Platform as a Service (PaaS) with integrated serverless/Fluid Compute capabilities. Its purpose is to build, deploy, and globally distribute modern web applications directly from Git repositories. Main features include Git-driven builds, immutable deployments, an Edge Network CDN with automatic HTTPS, preview URLs for pull requests, and on-demand compute for serverless functions and server-side rendering.
+
+- **Cloud service model:** PaaS; it also incorporates Serverless (Function as a Service) and managed static hosting.
+- **Supported languages/frameworks:** JavaScript/TypeScript ecosystem first; Next.js is the primary framework, with support for static sites and many frontend frameworks (React, Astro, Angular, Vue, Svelte, and others) through configurable builds.
+- **Core services:** Git deployments, Edge Network/CDN, automatic TLS/SSL, serverless functions, environment variables, domains, analytics/observability integrations.
+- **Official documentation:** See Section 11 (Vercel sources).
+
+#### How does it work?
+
+Vercel connects to a Git repository and triggers an isolated build for each push or pull request. The build installs dependencies, compiles the application, and produces immutable deployable output (static assets and, where applicable, serverless functions). Each deployment receives a unique URL; environment aliases point to deployments. In this group delivery the `main` branch is promoted to the **single Production environment**; no QA/Preview environment is used.
+
+The Edge Network serves static assets close to the user, terminates HTTPS, applies routing rules, and forwards dynamic requests to the compute layer. Dynamic code runs on demand without server provisioning, and capacity follows request volume. Vercel abstracts servers, load balancing, SSL, builds, and scaling; the developer manages code, branches, and environment variables.
+
+- **Infrastructure management:** Fully managed by Vercel; minimal resource visibility for the customer.
+- **Scalability:** Global CDN plus on-demand serverless/Fluid Compute.
+- **Git integration / CI/CD:** Native. Every push to `main` produces a new Production deployment automatically.
+- **Environment variables:** Configured per environment in the Vercel dashboard; none are required for `02-vercel/`.
+- **Security:** HTTPS by default, isolated builds, configurable security headers (included minimally in `vercel.json`). No secrets committed.
+- **Plans and costs:** Hobby plan is free with quotas; Pro is paid and adds usage-based billing. Exact current limits/prices: [VERIFY OFFICIAL SOURCE/DATA: https://vercel.com/pricing and https://vercel.com/docs/limits].
+- **Advantages:** Very fast setup, native GitHub CI/CD, automatic SSL/CDN, zero dependency app possible.
+- **Disadvantages:** Less low-level control; less suitable for long-running servers or custom Docker; quotas on free plan.
+
+#### Who uses this platform?
+
+Vercel is widely used by frontend and full-stack teams that need fast delivery and global distribution. It is suitable for business marketing sites, academic demonstration projects, and Production frontends built with modern JavaScript frameworks.
+
+- **Documented real use cases:** [VERIFY OFFICIAL CASE/SOURCE: confirm current customer stories on Vercel's official site before final submission]. The group's previous report did not include verifiable customer-story URLs in this environment.
+- **Applicability:** Strong for the frontend of the course final project; acceptable for a minimal static "Hello World" (as implemented in `02-vercel/`); not intended for long-running JVM/backend processes.
+
+#### How is deployment carried out?
+
+1. **Creating and setting up an account:** Sign in at `https://vercel.com/` using a GitHub account.
+2. **Creation of a project:** Select **Add New… → Project** and import `paas-hello-world-uce`.
+3. **Repository configuration on GitHub:** Ensure the repository is accessible to the Vercel GitHub app and that `main` contains the clean `02-vercel/` code.
+4. **Linking the repository to the platform:** Set **Root Directory = `02-vercel`** in the monorepo import wizard.
+5. **Runtime environment configuration:** Framework Preset `Other`; no custom runtime needed for static HTML/CSS/JS.
+6. **Configuration of dependencies and environment variables:** None required; do not add secrets.
+7. **Build process configuration:** Leave Build Command and Output Directory empty (no build step).
+8. **Execution of the deployment process:** Click **Deploy**; subsequent pushes to `main` trigger automatic Production deployments.
+9. **Retrieving the public URL:** Copy the `*.vercel.app` URL from the deployment screen and record it as `[PENDING]` until deployed.
+10. **Verification of the application's operation:** Open the public URL and confirm the 8 mandatory fields and `v1.0.0`.
+11. **Application update through source code changes:** Edit `config.js` (`version: "v1.1.0"`), commit, push to `main`, and verify automatic redeployment.
+12. **Viewing execution logs:** Open the deployment entry in the Vercel dashboard and review build/runtime logs; capture screenshots for Section 6.
+
+### 4.3 Supabase
+
+**Responsible member:** Brayann Rodrigo Sango Pilapaña  
+**Status:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña]
+
+#### What is it?
+
+[TO COMPLETE: definition, purpose and main features, cloud service model (BaaS with Edge Functions), supported languages/frameworks, core services. Use official sources in Section 11.]
+
+#### How does it work?
+
+[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+
+#### Who uses this platform?
+
+[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+
+#### How is deployment carried out?
+
+[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots. Include the HTTP Edge Function justification.]
+
+1. Creating and setting up an account.
+2. Creation of a project.
+3. Repository configuration on GitHub.
+4. Linking the repository to the platform (Supabase CLI/local project).
+5. Runtime environment configuration (Deno Edge Functions).
+6. Configuration of dependencies and environment variables.
+7. Build process configuration (not required for a minimal Edge Function).
+8. Execution of the deployment process (`supabase functions deploy hello-world`).
+9. Retrieving the public URL.
+10. Verification of the application's operation.
+11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
+12. Viewing execution logs.
+
+### 4.4 Railway
+
+**Responsible member:** Brayann Rodrigo Sango Pilapaña  
+**Status:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña]
+
+#### What is it?
+
+[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+
+#### How does it work?
+
+[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+
+#### Who uses this platform?
+
+[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+
+#### How is deployment carried out?
+
+[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots.]
+
+1. Creating and setting up an account.
+2. Creation of a project.
+3. Repository configuration on GitHub.
+4. Linking the repository to the platform.
+5. Runtime environment configuration.
+6. Configuration of dependencies and environment variables.
+7. Build process configuration.
+8. Execution of the deployment process.
+9. Retrieving the public URL.
+10. Verification of the application's operation.
+11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
+12. Viewing execution logs.
+
+### 4.5 Netlify
+
+**Responsible member:** Jhostin Anderson Molina Panchi  
+**Status:** [TO COMPLETE: Jhostin Anderson Molina Panchi]
+
+#### What is it?
+
+[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+
+#### How does it work?
+
+[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+
+#### Who uses this platform?
+
+[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+
+#### How is deployment carried out?
+
+[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots.]
+
+1. Creating and setting up an account.
+2. Creation of a project.
+3. Repository configuration on GitHub.
+4. Linking the repository to the platform.
+5. Runtime environment configuration.
+6. Configuration of dependencies and environment variables.
+7. Build process configuration.
+8. Execution of the deployment process.
+9. Retrieving the public URL.
+10. Verification of the application's operation.
+11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
+12. Viewing execution logs.
+
+### 4.6 Heroku
+
+**Responsible member:** Jhostin Anderson Molina Panchi  
+**Status:** [TO COMPLETE: Jhostin Anderson Molina Panchi]  
+**Billing note:** A paid Heroku plan will be used for this assignment. Do not mention alternative hosting services in this section.
+
+#### What is it?
+
+[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+
+#### How does it work?
+
+[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, paid plans and costs, advantages and disadvantages.]
+
+#### Who uses this platform?
+
+[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+
+#### How is deployment carried out?
+
+[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots. Include `git subtree push --prefix 06-heroku heroku main` and the paid-plan setup.]
+
+1. Creating and setting up an account (paid plan).
+2. Creation of a project (Heroku app).
+3. Repository configuration on GitHub.
+4. Linking the repository to the platform.
+5. Runtime environment configuration (buildpack).
+6. Configuration of dependencies and environment variables.
+7. Build process configuration.
+8. Execution of the deployment process.
+9. Retrieving the public URL.
+10. Verification of the application's operation.
+11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
+12. Viewing execution logs (`heroku logs --tail`).
+
+### 4.7 AWS Elastic Beanstalk
+
+**Responsible member:** Ioshua Gabriel Rosero Montaño (`igabrielrm`)  
+**Application in this monorepo:** `07-aws-elastic-beanstalk/` (Node.js, built-in modules only)
+
+#### What is it?
+
+AWS Elastic Beanstalk is the AWS Platform as a Service (PaaS) for deploying and scaling web applications. It orchestrates standard AWS resources on behalf of the user rather than hosting the application as an opaque service. Its purpose is to reduce operational work while keeping AWS resources visible and configurable.
+
+- **Cloud service model:** PaaS built on IaaS resources; can also support containerized workloads.
+- **Supported languages/frameworks:** Java, .NET, Node.js, PHP, Ruby, Python, Go, and Docker-based platforms.
+- **Core services orchestrated:** Amazon EC2 (compute), Elastic Load Balancing (ALB/NLB), Auto Scaling, Amazon S3 (application bundles), Amazon CloudWatch (metrics/logs), VPC, IAM, and ACM for TLS.
+- **Conceptual objects:** An *application* contains one or more *application versions* (ZIP bundles in S3); a version is deployed to an *environment*, which is an independent set of AWS resources. This delivery uses **one single environment** (Production) only.
+- **Official documentation:** See Section 11 (AWS Elastic Beanstalk sources).
+
+#### How does it work?
+
+Elastic Beanstalk provisions and manages the underlying infrastructure while exposing it in the customer's AWS account. The platform selects a runtime/environment configuration, deploys the uploaded bundle, monitors health, and can scale instances according to configured policies. Unlike Vercel, the user retains visibility and responsibility for the AWS resources created.
+
+- **Architecture:** EC2 instances managed by EB, optional load balancer, Auto Scaling group, S3 source bundles, CloudWatch alarms/logs.
+- **Infrastructure management:** Shared; EB automates provisioning and deployments, the customer configures policies and owns the resources.
+- **Scalability:** Auto Scaling driven by CloudWatch metrics and policies.
+- **Git integration / CI/CD:** Not push-to-deploy by itself. In this monorepo, `.github/workflows/deploy-eb.yml` implements GitHub Actions → S3 → EB on pushes to `main` (single environment).
+- **Environment variables:** Environment properties configured in EB; none are required by the clean app.
+- **Security:** IAM credentials are held as GitHub Secrets/Variables (never in code); VPC/security groups and HTTPS via ACM can be configured for the environment.
+- **Plans and costs:** EB itself has no platform fee; the customer pays for underlying AWS resources (EC2, ALB, EBS, S3, CloudWatch, optionally RDS). Exact current prices: [VERIFY OFFICIAL SOURCE/DATA: https://aws.amazon.com/elasticbeanstalk/pricing/].
+- **Advantages:** Runtime flexibility, Docker support, AWS integration, resource visibility, free orchestration layer.
+- **Disadvantages:** More setup (IAM, S3, pipeline), always-on resources can accrue cost, slower than static hosting for simple sites.
+
+#### Who uses this platform?
+
+Elastic Beanstalk fits teams that want managed deployment of web applications on AWS without manually assembling EC2, load balancers, and Auto Scaling groups. It is suitable for business web services, academic demonstrations of managed AWS deployment, and Production backend applications that benefit from AWS VPC/IAM integration.
+
+- **Documented real use cases:** [VERIFY OFFICIAL CASE/SOURCE: confirm current customer stories on AWS official pages before final submission]. The group's previous report did not include verifiable customer-story URLs in this environment.
+- **Applicability:** Good for Java/Spring Boot backends; acceptable for the clean Node.js "Hello World" in this assignment; less suitable than S3+CloudFront for purely static frontend hosting.
+
+#### How is deployment carried out?
+
+1. **Creating and setting up an account:** Create an AWS account and an IAM user/role with permissions for EB, S3, and CloudWatch. For AWS Academy Learner Lab, use temporary credentials including `AWS_SESSION_TOKEN`.
+2. **Creation of a project:** In the EB console, create an **Application** and one **web server environment** with a Node.js platform (single Production environment).
+3. **Repository configuration on GitHub:** Store this monorepo with the workflow at the root and the app in `07-aws-elastic-beanstalk/`.
+4. **Linking the repository to the platform:** Configure GitHub Secrets/Variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, optional `AWS_SESSION_TOKEN`, `EB_S3_BUCKET`, `EB_APPLICATION_NAME`, `EB_ENVIRONMENT_NAME`, optional `AWS_REGION`) and use `.github/workflows/deploy-eb.yml`.
+5. **Runtime environment configuration:** Node.js >= 20 (declared in `package.json`); server listens on `process.env.PORT || 8080` and host `0.0.0.0`.
+6. **Configuration of dependencies and environment variables:** None; the app uses built-in Node.js modules only.
+7. **Build process configuration:** The workflow creates a ZIP of `07-aws-elastic-beanstalk/` excluding docs, `node_modules/`, `.env*`, and `*.zip`. No npm install is needed.
+8. **Execution of the deployment process:** Push to `main` (or use `workflow_dispatch`); the workflow uploads the ZIP to S3, registers a version `hello-world-eb-v1.0.0-<short-sha>`, and updates the single EB environment.
+9. **Retrieving the public URL:** Copy the environment CNAME (`*.elasticbeanstalk.com`) and record it as `[PENDING]` until deployed.
+10. **Verification of the application's operation:** Open `/`, `/health`, and `/api/info`; confirm 8 mandatory fields, `status: "UP"`, and `v1.0.0`.
+11. **Application update through source code changes:** Change `version` in `app-config.json` to `v1.1.0`, commit, push to `main`, and verify `/` and `/health` show `v1.1.0`.
+12. **Viewing execution logs:** Review GitHub Actions logs and EB/CloudWatch logs; capture screenshots for Section 6.
+
+### 4.8 AWS Amplify
+
+**Responsible member:** Fernando Santiago Lincango Callatasig  
+**Status:** [TO COMPLETE: Fernando Santiago Lincango Callatasig]
+
+#### What is it?
+
+[TO COMPLETE: definition, purpose and main features, cloud service model, supported languages/frameworks, core services. Use official sources in Section 11.]
+
+#### How does it work?
+
+[TO COMPLETE: architecture, infrastructure management, scalability, Git integration, environment variables, security, CI/CD, free/paid plans and costs, advantages and disadvantages.]
+
+#### Who uses this platform?
+
+[TO COMPLETE: companies/organizations plus three documented real use cases, and applicability across business, academic, and production settings. Mark any unconfirmed case as [VERIFY OFFICIAL CASE/SOURCE].]
+
+#### How is deployment carried out?
+
+[TO COMPLETE: describe the exact 12 steps below with technical explanations and screenshots. Include the `appRoot` monorepo setting.]
+
+1. Creating and setting up an account.
+2. Creation of a project (Amplify app).
+3. Repository configuration on GitHub.
+4. Linking the repository to the platform.
+5. Runtime environment configuration.
+6. Configuration of dependencies and environment variables.
+7. Build process configuration (`amplify.yml`).
+8. Execution of the deployment process.
+9. Retrieving the public URL.
+10. Verification of the application's operation.
+11. Application update through a source code change (`v1.0.0` → `v1.1.0`).
+12. Viewing execution logs.
+
+## 5. Implementation and Deployment of Applications
+
+### 5.1 Public URLs (Section 7.3 Compliance)
+
+The following table contains exactly one public URL per platform, all marked `[PENDING]` until the group deploys each application. They must be verified before submission.
+
+| Platform | Public URL of "Hello World" | Deployment Status |
+|---|---|---|
+| DigitalOcean App Platform | [PENDING] | Pending |
+| Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
+| Supabase | [PENDING] | Pending |
+| Railway | [PENDING] | Pending |
+| Netlify | [PENDING] | Pending |
+| Heroku | [PENDING] | Pending (paid plan) |
+| AWS Elastic Beanstalk | [PENDING] | Ready for deployment (`07-aws-elastic-beanstalk/`) |
+| AWS Amplify | [PENDING] | Pending |
+
+### 5.2 Monorepo Strategy
+
+The repository `paas-hello-world-uce/` is organized so that each platform deploys only its own subfolder. The canonical mandatory fields live in `shared/group-data.json`. The GitHub Actions workflow for Elastic Beanstalk sits at the repository root (`.github/workflows/deploy-eb.yml`) so it can package `07-aws-elastic-beanstalk/` precisely. Documentation is centralized under `docs/`, and report sections are split under `docs/sections/` so teammates can edit in parallel without Git conflicts.
+
+All eight implementations use a single deployment environment (`main` / Production). No QA/Preview branches or dual-environment configuration are used in this group delivery.
+
+### 5.3 Technical Overview of the Two Clean Applications
+
+#### Vercel (`02-vercel/`)
+
+Pure static site with zero dependencies and no build step. `index.html` contains all 8 mandatory fields as fallback text so verification is possible without JavaScript. `config.js` is the single editable source of truth; `app.js` synchronizes the DOM with that configuration; `styles.css` provides a sober dark theme with muted blue/slate accents. `vercel.json` is minimal and contains no secrets or unnecessary rewrites. Deployment uses **Root Directory = `02-vercel`** and automatic Production builds from `main`.
+
+#### AWS Elastic Beanstalk (`07-aws-elastic-beanstalk/`)
+
+Pure Node.js server using only built-in `node:http`, `node:fs`, and `node:path`. `package.json` declares Node >= 20 and `start`/`check` scripts. `app-config.json` is the single source of truth for the 8 mandatory fields. `server.js` performs server-side rendering for `GET /`, serves `GET /styles.css`, exposes `GET /health` (`status: "UP"`) and `GET /api/info` (8 fields plus `nodeVersion`, `uptimeSeconds`, `timestamp`), and provides clean 404/500 handling. `.ebignore` excludes docs, secrets, and local artifacts. Deployment is automated through the root GitHub Actions workflow.
+
+### 5.4 Special Platform Notes
+
+- **Supabase:** [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — HTTP Edge Function justification and public endpoint].
+- **Heroku:** A **paid Heroku plan will be used** for this assignment. The monorepo is deployed with `git subtree push --prefix 06-heroku heroku main`, using `main` as the only environment. No alternative platform is considered.
+- **AWS cost control:** Keep one EB environment; after grading, review and clean up AWS resources and paid-platform usage.
+
+## 6. Graphical Evidence of the Deployment Process
+
+This section reserves one evidence frame for each of the six Section 5.4 validation milestones on each of the eight platforms. Replace every `[INSERT SCREENSHOT: ...]` slot with a real capture taken during this assignment. Do not paste screenshots from previous deployments.
+
+### 6.1 Evidence Matrix
+
+| Platform | 1. Successful deploy | 2. Public URL | 3. Hello World! + 8 fields | 4. Source change `v1.0.0` → `v1.1.0` | 5. New deployment | 6. Verification + logs |
+|---|---|---|---|---|---|---|
+| DigitalOcean App Platform | [INSERT SCREENSHOT: DO deploy success] | [INSERT SCREENSHOT: DO public URL] | [INSERT SCREENSHOT: DO page with 8 fields v1.0.0] | [INSERT SCREENSHOT: DO commit diff v1.1.0] | [INSERT SCREENSHOT: DO redeploy] | [INSERT SCREENSHOT: DO v1.1.0 + logs] |
+| Vercel | [INSERT SCREENSHOT: Vercel deploy success] | [INSERT SCREENSHOT: Vercel public URL] | [INSERT SCREENSHOT: Vercel page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Vercel config.js change v1.1.0] | [INSERT SCREENSHOT: Vercel redeploy from main] | [INSERT SCREENSHOT: Vercel v1.1.0 + build logs] |
+| Supabase | [INSERT SCREENSHOT: Supabase function deploy success] | [INSERT SCREENSHOT: Supabase endpoint URL] | [INSERT SCREENSHOT: Supabase response with 8 fields v1.0.0] | [INSERT SCREENSHOT: Supabase code change v1.1.0] | [INSERT SCREENSHOT: Supabase redeploy] | [INSERT SCREENSHOT: Supabase v1.1.0 + logs] |
+| Railway | [INSERT SCREENSHOT: Railway deploy success] | [INSERT SCREENSHOT: Railway public URL] | [INSERT SCREENSHOT: Railway page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Railway commit diff v1.1.0] | [INSERT SCREENSHOT: Railway redeploy] | [INSERT SCREENSHOT: Railway v1.1.0 + logs] |
+| Netlify | [INSERT SCREENSHOT: Netlify deploy success] | [INSERT SCREENSHOT: Netlify public URL] | [INSERT SCREENSHOT: Netlify page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Netlify commit diff v1.1.0] | [INSERT SCREENSHOT: Netlify redeploy] | [INSERT SCREENSHOT: Netlify v1.1.0 + deploy logs] |
+| Heroku | [INSERT SCREENSHOT: Heroku deploy success] | [INSERT SCREENSHOT: Heroku public URL] | [INSERT SCREENSHOT: Heroku page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Heroku commit diff v1.1.0] | [INSERT SCREENSHOT: Heroku subtree redeploy] | [INSERT SCREENSHOT: Heroku v1.1.0 + heroku logs] |
+| AWS Elastic Beanstalk | [INSERT SCREENSHOT: EB environment Green/Ok] | [INSERT SCREENSHOT: EB public CNAME] | [INSERT SCREENSHOT: EB page with 8 fields v1.0.0] | [INSERT SCREENSHOT: EB app-config.json change v1.1.0] | [INSERT SCREENSHOT: GitHub Actions + EB version update] | [INSERT SCREENSHOT: EB v1.1.0 + CloudWatch/Actions logs] |
+| AWS Amplify | [INSERT SCREENSHOT: Amplify build success] | [INSERT SCREENSHOT: Amplify public URL] | [INSERT SCREENSHOT: Amplify page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Amplify commit diff v1.1.0] | [INSERT SCREENSHOT: Amplify redeploy] | [INSERT SCREENSHOT: Amplify v1.1.0 + build logs] |
+
+### 6.2 Detailed Captions
+
+**Figure 1. DigitalOcean App Platform.** [INSERT SCREENSHOT: successful deployment, public URL, page with all 8 fields, `v1.0.0` → `v1.1.0` source change, redeployment, verification and logs.]
+
+**Figure 2. Vercel.** [INSERT SCREENSHOT: successful Production deployment from `main`, `*.vercel.app` URL, page with all 8 fields at `v1.0.0`, `config.js` version change, automatic redeployment, page at `v1.1.0`, and build logs.]
+
+**Figure 3. Supabase.** [INSERT SCREENSHOT: Edge Function deployment, public endpoint, response with all 8 fields, source change, redeployment, updated response and logs.]
+
+**Figure 4. Railway.** [INSERT SCREENSHOT: successful deployment, public URL, page with all 8 fields, source change, redeployment, updated page and logs.]
+
+**Figure 5. Netlify.** [INSERT SCREENSHOT: successful deployment, public URL, page with all 8 fields, source change, redeployment, updated page and deploy logs.]
+
+**Figure 6. Heroku.** [INSERT SCREENSHOT: successful paid-plan deployment via `git subtree push --prefix 06-heroku heroku main`, public URL, page with all 8 fields, source change, redeployment, updated page and `heroku logs --tail`.]
+
+**Figure 7. AWS Elastic Beanstalk.** [INSERT SCREENSHOT: GitHub Actions workflow success, single healthy EB environment, CNAME URL, page with all 8 fields at `v1.0.0`, `app-config.json` change, new EB application version, `/health` and `/api/info` at `v1.1.0`, CloudWatch/Actions logs.]
+
+**Figure 8. AWS Amplify.** [INSERT SCREENSHOT: successful build with `appRoot` subfolder, public URL, page with all 8 fields, source change, redeployment, updated page and build logs.]
+
+## 7. Comparative Matrix
+
+The matrix uses the exact 18 criteria required by the assignment. Vercel and AWS Elastic Beanstalk are completed from official documentation and the clean implementations in this monorepo; the other six columns remain `[TO COMPLETE]` for the responsible teammates. Pricing/limits marked `[VERIFY OFFICIAL SOURCE/DATA]` must be confirmed before submission.
+
+| No. | Criterion | DigitalOcean App Platform | Vercel | Supabase | Railway | Netlify | Heroku | AWS Elastic Beanstalk | AWS Amplify |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Cloud service model | [TO COMPLETE] | PaaS / Frontend Cloud with serverless functions | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | [TO COMPLETE] |
+| 2 | Supported programming languages | [TO COMPLETE] | JS/TS primary; static HTML/CSS/JS; framework builds | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | [TO COMPLETE] |
+| 3 | Supported frameworks | [TO COMPLETE] | Next.js, React, Astro, Angular, Vue, Svelte, static sites | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | [TO COMPLETE] |
+| 4 | Availability and limitations of the free plan | [TO COMPLETE] | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
+| 5 | Implementation costs | [TO COMPLETE] | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
+| 6 | Integration with GitHub | [TO COMPLETE] | Native import and push-to-deploy from `main` | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | [TO COMPLETE] |
+| 7 | CI/CD support | [TO COMPLETE] | Native Git-driven deployments | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | [TO COMPLETE] |
+| 8 | Easy setup and deployment | [TO COMPLETE] | Very high (Root Directory + Deploy) | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | [TO COMPLETE] |
+| 9 | Frontend application compatibility | [TO COMPLETE] | Excellent (static/CDN/frameworks) | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | [TO COMPLETE] |
+| 10 | Backend application support | [TO COMPLETE] | Serverless functions; not long-running servers | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | [TO COMPLETE] |
+| 11 | Database support | [TO COMPLETE] | Managed integrations; not VM-hosted DB | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | [TO COMPLETE] |
+| 12 | Scalability | [TO COMPLETE] | Edge CDN + on-demand serverless/Fluid Compute | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | [TO COMPLETE] |
+| 13 | Deployment environment configuration | [TO COMPLETE] | Single Production environment from `main` | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | [TO COMPLETE] |
+| 14 | Security | [TO COMPLETE] | HTTPS, isolated builds, headers, no secrets in repo | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | [TO COMPLETE] |
+| 15 | Log monitoring and visualization | [TO COMPLETE] | Deployment/build/runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | [TO COMPLETE] |
+| 16 | Advantages and disadvantages | [TO COMPLETE] | Fast delivery and low operations; reduced low-level control | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | [TO COMPLETE] |
+| 17 | Technical limitations | [TO COMPLETE] | No custom Docker/long-running server as primary model | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | [TO COMPLETE] |
+| 18 | Applicability to the final project of the course | [TO COMPLETE] | Strong for frontend (S3 frontend alternative currently used); backend fit limited | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | [TO COMPLETE] |
+
+## 8. Selection and Justification of the Platform for the Final Project
+
+### 8.1 Course Project Reference Architecture (ESPACIO)
+
+The group's final course project, *ESPACIO*, currently uses the following architecture:
+
+- **Frontend:** static site hosted on **AWS S3**.
+- **Backend:** **Java 21 / Spring Boot** running as a long-lived process.
+- **Persistence:** polyglot databases orchestrated with **Docker Compose on Amazon EC2**.
+- **Cloud context:** AWS-centered design with IAM and VPC control.
+
+This architecture influences the PaaS comparison because it combines static frontend delivery, a JVM backend, and stateful containers—three workloads with different platform requirements.
+
+### 8.2 Technical Draft (Ready to Finalize)
+
+The most coherent technical decision for ESPACIO is to **retain the existing AWS-centered architecture**: S3 for static frontend distribution and EC2 with Docker Compose for the Java 21/Spring Boot backend and polyglot persistence. This choice preserves architectural control, avoids re-hosting stateful databases on a platform optimized for short-lived functions, and aligns with the team's existing IAM/VPC configuration.
+
+If the priority were to reduce operational work without changing languages, **AWS Elastic Beanstalk** would be the natural managed migration path for the Spring Boot backend: it supports Java platforms, load balancing, health checks, environment properties, and AWS service integration. This migration would require a deliberate decision about where the databases live, because Elastic Beanstalk's guidance favors decoupled managed services such as Amazon RDS rather than co-located Docker Compose databases.
+
+**Vercel** is technically attractive for a new frontend delivery layer (global CDN, automatic HTTPS, Git-driven Production deployments), but it would replace an S3 frontend that already works and would not solve the long-running JVM backend requirement. Therefore, Vercel is recommended only for a future frontend rebuild, not as the platform for ESPACIO as currently designed.
+
+### 8.3 Economic and Operational Criteria
+
+- **Current ESPACIO (S3 + EC2):** [VERIFY OFFICIAL SOURCE/DATA — current AWS prices and Free Tier eligibility for the chosen region/instance types].
+- **Elastic Beanstalk backend:** orchestration has no platform fee, but EC2/ALB/EBS/S3/CloudWatch usage must be reviewed; clean up after grading.
+- **Vercel frontend:** Hobby entry is $0 with quotas; Pro uses a paid base plus usage [VERIFY OFFICIAL SOURCE/DATA].
+- **Heroku:** a paid plan is used for the assignment; its dyno/add-on cost must be reviewed and resources removed after grading [VERIFY OFFICIAL SOURCE/DATA].
+
+### 8.4 Finalization Condition
+
+This section is a technical draft. It must be finalized after all 8 platform columns are completed in Section 7 and after the group verifies current costs and public URLs. Placeholders `[PENDING]`, `[TO COMPLETE]`, and `[VERIFY OFFICIAL SOURCE/DATA]` must not remain in the submitted version.
+
+## 9. Conclusions
+
+1. The eight-platform research exercise shows that the label "PaaS" covers different abstraction levels: fully managed frontend clouds (Vercel), AWS resource orchestration (Elastic Beanstalk), BaaS with HTTP functions (Supabase), managed hosting with serverless add-ons, and Git-driven application platforms.
+2. The clean implementations demonstrate that the eight mandatory fields can be displayed consistently from a single canonical source (`shared/group-data.json`) while each platform keeps its own minimal deployment folder.
+3. Vercel provides the fastest path from GitHub `main` to a public Production URL, with automatic HTTPS/CDN and no dependency overhead for the static app in `02-vercel/`.
+4. AWS Elastic Beanstalk provides a higher-control PaaS model: GitHub Actions packages the Node.js app, stores the bundle in S3, registers an application version, and updates one environment. The cost responsibility remains with the AWS resources used.
+5. A single deployment environment per platform satisfies the assignment rule and simplifies verification; no QA/Preview or dual-environment configuration is required.
+6. The Section 5.4 update cycle is reproducible by changing one version line (`v1.0.0` → `v1.1.0`) in either `config.js` or `app-config.json`, pushing to `main`, and verifying the new public output.
+7. [TO COMPLETE: Sebastián Ismael Escuntar Magno — conclusion for DigitalOcean App Platform.]
+8. [TO COMPLETE: Brayann Rodrigo Sango Pilapaña — conclusions for Supabase and Railway.]
+9. [TO COMPLETE: Jhostin Anderson Molina Panchi — conclusions for Netlify and Heroku.]
+10. [TO COMPLETE: Fernando Santiago Lincango Callatasig — conclusion for AWS Amplify.]
+
+All conclusions must be reconciled with the final comparative matrix and the verified public URLs before submission.
+
+## 10. Recommendations
+
+1. Replace every `[GROUP_NUMBER]` placeholder with the confirmed group identifier before submission; keep a single constant per app and update `shared/group-data.json` first.
+2. Replace every `[PENDING]` public URL with the verified Production URL and check all eight links immediately before the deadline (Monday, December 21, 2026, 16:00 ECT).
+3. Complete the six `[TO COMPLETE]` platform research files and the remaining columns of the 18 × 8 comparative matrix with official sources only.
+4. Verify real use cases and current pricing/limits from official documentation; keep `[VERIFY OFFICIAL SOURCE/DATA]` visible until confirmation.
+5. Preserve the one-environment-per-platform rule (`main` / Production only). Do not create QA, Preview, or staging environments for this delivery.
+6. Maintain the no-secrets policy: no tokens, passwords, API keys, Account IDs, or `.env` files in Git; configure AWS credentials as GitHub Secrets/Variables.
+7. **AWS cost review and cleanup:** after grading, terminate unnecessary Elastic Beanstalk environments, delete unused application bundles in S3, remove idle load balancers/EIPs, and check CloudWatch charges.
+8. **Heroku cost review and cleanup:** the paid Heroku plan is used for the assignment; remove the app/dyno and add-ons after grading if they are no longer needed.
+9. Keep the clean, dependency-light code style: no cost calculators, rubric checklists, or dashboards embedded in deployed applications.
+10. Regenerate the report with `node scripts/build-report.mjs` after each teammate finishes their section, then (optionally) run `python scripts/build-docx.py` for the local Word base.
+
+## 11. References
+
+Reference style: APA 7th edition. Official technical documentation is prioritized. Retrieved December 21, 2026 from the URLs listed below.
+
+### Vercel (completed)
+
+<p class="apa-ref">Vercel. (n.d.). <em>Pricing</em>. Retrieved December 21, 2026, from https://vercel.com/pricing</p>
+
+<p class="apa-ref">Vercel. (n.d.). <em>Hobby plan</em>. Retrieved December 21, 2026, from https://vercel.com/docs/plans/hobby</p>
+
+<p class="apa-ref">Vercel. (n.d.). <em>Limits</em>. Retrieved December 21, 2026, from https://vercel.com/docs/limits</p>
+
+<p class="apa-ref">Vercel. (n.d.). <em>Git deployments</em>. Retrieved December 21, 2026, from https://vercel.com/docs/deployments/git</p>
+
+<p class="apa-ref">Vercel. (n.d.). <em>Working with SSL</em>. Retrieved December 21, 2026, from https://vercel.com/docs/domains/working-with-ssl</p>
+
+### AWS Elastic Beanstalk (completed)
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS Elastic Beanstalk pricing</em>. Retrieved December 21, 2026, from https://aws.amazon.com/elasticbeanstalk/pricing/</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS Elastic Beanstalk details</em>. Retrieved December 21, 2026, from https://aws.amazon.com/elasticbeanstalk/details/</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS Elastic Beanstalk developer guide</em>. Retrieved December 21, 2026, from https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>AWS Elastic Beanstalk platforms</em>. Retrieved December 21, 2026, from https://docs.aws.amazon.com/elasticbeanstalk/latest/platforms/</p>
+
+<p class="apa-ref">Amazon Web Services. (n.d.). <em>Configuring HTTPS for your Elastic Beanstalk environment</em>. Retrieved December 21, 2026, from https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/configuring-https.html</p>
+
+### DigitalOcean App Platform
+
+[TO COMPLETE: Sebastián Ismael Escuntar Magno — add APA 7 references from official DigitalOcean documentation.]
+
+### Supabase
+
+[TO COMPLETE: Brayann Rodrigo Sango Pilapaña — add APA 7 references from official Supabase documentation.]
+
+### Railway
+
+[TO COMPLETE: Brayann Rodrigo Sango Pilapaña — add APA 7 references from official Railway documentation.]
+
+### Netlify
+
+[TO COMPLETE: Jhostin Anderson Molina Panchi — add APA 7 references from official Netlify documentation.]
+
+### Heroku
+
+[TO COMPLETE: Jhostin Anderson Molina Panchi — add APA 7 references from official Heroku documentation. A paid Heroku plan is used.]
+
+### AWS Amplify
+
+[TO COMPLETE: Fernando Santiago Lincango Callatasig — add APA 7 references from official AWS Amplify documentation.]
+
+[VERIFY OFFICIAL SOURCE/DATA: confirm URLs, page titles, and retrieval dates for all references before final submission.]
+
+## 12. Annexes
+
+### Annex A — No-Secrets Audit
+
+> The audit patterns are written in a fragmented form so this document itself does not contain any literal secret-like string.
+
+| Check | Command / Action | Expected Result |
+|---|---|---|
+| No AWS-looking keys | `grep -RE "AK""IA" .` | No matches |
+| No GitHub tokens | `grep -RE "gh""p_" .` | No matches |
+| No JWT-like blobs | `grep -RE "ey""J" .` | No matches |
+| No inline secret assignments | Use `grep -RE "AWS_SECRET""_ACCESS_KEY=" .`, `grep -RE "AWS_SESSION""_TOKEN=" .`, and `grep -RE "pass""word=" .` | No real values; only empty example names in `.env.example` or workflow secret expressions |
+| No `.env` committed | `git ls-files \| grep -E "(^\|/)\\.env($\|\\.)"` | Only `.env.example` allowed |
+| No reference documents | `git status` and `git ls-files \| grep -i "docx\|referencias"` | No matches |
+
+### Annex B — HTTP `curl` Verification Table
+
+Replace `[PENDING]` with the real single Production URL for each platform before verification.
+
+| Platform | URL | Command | Expected evidence |
+|---|---|---|---|
+| DigitalOcean App Platform | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| Vercel | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields, `v1.0.0`/`v1.1.0` |
+| Supabase | [PENDING] | `curl -i [PENDING]` | `200 OK`, endpoint response with 8 fields |
+| Railway | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| Netlify | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| Heroku | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields (paid plan) |
+| AWS Elastic Beanstalk | [PENDING] | `curl -i [PENDING]/health && curl -i [PENDING]/api/info` | `200 OK`, `status: "UP"`, 8 fields, version |
+| AWS Amplify | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+
+### Annex C — Verification Commands
+
+```bash
+# Build the consolidated report
+node scripts/build-report.mjs
+
+# Optional local Word base
+python scripts/build-docx.py
+
+# Validate local Node apps
+node --check 02-vercel/config.js
+node --check 02-vercel/app.js
+cd 07-aws-elastic-beanstalk && npm run check && npm start
+curl -i http://localhost:8080/
+curl -i http://localhost:8080/health
+curl -i http://localhost:8080/api/info
+
+# Verify no secrets are committed (fragmented patterns)
+grep -RE "AK""IA|gh""p_|ey""J|AWS_SECRET""_ACCESS_KEY=|AWS_SESSION""_TOKEN=|pass""word=" . || true
+
+# Verify reference documents are not tracked
+git status
+git ls-files | grep -i "docx\|referencias" || true
+```
+
+### Annex D — Placeholder Legend
+
+| Marker | Meaning |
+|---|---|
+| `[GROUP_NUMBER]` | Confirmed group identifier pending; replace everywhere. |
+| `[PENDING]` | Public URL or deployment status not yet generated. |
+| `[TO COMPLETE]` | Section owned by a teammate and not yet finalized. |
+| `[VERIFY OFFICIAL SOURCE/DATA]` | Current pricing, quotas, URLs, or case studies must be confirmed from official sources. |
+| `[INSERT SCREENSHOT: ...]` | Real evidence slot to be replaced by a capture from this assignment. |

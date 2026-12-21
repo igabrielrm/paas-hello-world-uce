@@ -1,0 +1,24 @@
+## 7. Comparative Matrix
+
+The matrix uses the exact 18 criteria required by the assignment. Vercel and AWS Elastic Beanstalk are completed from official documentation and the clean implementations in this monorepo; the other six columns remain `[TO COMPLETE]` for the responsible teammates. Pricing/limits marked `[VERIFY OFFICIAL SOURCE/DATA]` must be confirmed before submission.
+
+| No. | Criterion | DigitalOcean App Platform | Vercel | Supabase | Railway | Netlify | Heroku | AWS Elastic Beanstalk | AWS Amplify |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Cloud service model | [TO COMPLETE] | PaaS / Frontend Cloud with serverless functions | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | PaaS built on AWS IaaS resources | [TO COMPLETE] |
+| 2 | Supported programming languages | [TO COMPLETE] | JS/TS primary; static HTML/CSS/JS; framework builds | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Java, .NET, Node.js, PHP, Ruby, Python, Go, Docker | [TO COMPLETE] |
+| 3 | Supported frameworks | [TO COMPLETE] | Next.js, React, Astro, Angular, Vue, Svelte, static sites | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Framework-agnostic runtime platforms; Docker | [TO COMPLETE] |
+| 4 | Availability and limitations of the free plan | [TO COMPLETE] | Hobby free with quotas [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EB fee $0; underlying AWS resources billed [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
+| 5 | Implementation costs | [TO COMPLETE] | $0 Hobby entry; Pro usage-based [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Paid plan used; [VERIFY OFFICIAL SOURCE/DATA] | EC2/ALB/EBS/S3/CloudWatch costs; [VERIFY OFFICIAL SOURCE/DATA] | [TO COMPLETE] |
+| 6 | Integration with GitHub | [TO COMPLETE] | Native import and push-to-deploy from `main` | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions workflow (root) → S3 → EB | [TO COMPLETE] |
+| 7 | CI/CD support | [TO COMPLETE] | Native Git-driven deployments | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | GitHub Actions with version registration and environment update | [TO COMPLETE] |
+| 8 | Easy setup and deployment | [TO COMPLETE] | Very high (Root Directory + Deploy) | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Moderate (IAM, S3, EB config, workflow) | [TO COMPLETE] |
+| 9 | Frontend application compatibility | [TO COMPLETE] | Excellent (static/CDN/frameworks) | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Possible but not optimal for static frontend | [TO COMPLETE] |
+| 10 | Backend application support | [TO COMPLETE] | Serverless functions; not long-running servers | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Excellent (long-running web apps, Java/Docker) | [TO COMPLETE] |
+| 11 | Database support | [TO COMPLETE] | Managed integrations; not VM-hosted DB | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Can integrate RDS; decouple DB from app tier | [TO COMPLETE] |
+| 12 | Scalability | [TO COMPLETE] | Edge CDN + on-demand serverless/Fluid Compute | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Auto Scaling + ALB driven by CloudWatch metrics | [TO COMPLETE] |
+| 13 | Deployment environment configuration | [TO COMPLETE] | Single Production environment from `main` | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Single EB environment updated by workflow | [TO COMPLETE] |
+| 14 | Security | [TO COMPLETE] | HTTPS, isolated builds, headers, no secrets in repo | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | IAM/S3/EB permissions via GitHub Secrets; VPC/ACM optional | [TO COMPLETE] |
+| 15 | Log monitoring and visualization | [TO COMPLETE] | Deployment/build/runtime logs in dashboard | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | CloudWatch + GitHub Actions logs | [TO COMPLETE] |
+| 16 | Advantages and disadvantages | [TO COMPLETE] | Fast delivery and low operations; reduced low-level control | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Control and runtime breadth; more setup and always-on cost | [TO COMPLETE] |
+| 17 | Technical limitations | [TO COMPLETE] | No custom Docker/long-running server as primary model | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Requires AWS resource management and cost control | [TO COMPLETE] |
+| 18 | Applicability to the final project of the course | [TO COMPLETE] | Strong for frontend (S3 frontend alternative currently used); backend fit limited | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | [TO COMPLETE] | Strong for Java 21 / Spring Boot backend on EC2/EB | [TO COMPLETE] |
