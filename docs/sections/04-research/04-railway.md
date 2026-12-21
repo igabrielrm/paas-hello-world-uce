@@ -53,4 +53,4 @@ Railway is used by startups, AI agent platforms, and engineering teams migrating
 9. **Retrieving the public URL:** Go to **Settings → Networking → Generate Domain** to obtain the public `*.up.railway.app` URL.
 10. **Verification of the application's operation:** Open the public URL in a browser and check `/health` and `/api/info` to confirm `Hello World!`, all 8 mandatory fields, and `v1.0.0`.
 11. **Application update through a source code change (`v1.0.0` → `v1.1.0`):** Edit `"version": "v1.0.0"` to `"v1.1.0"` in `04-railway/app-config.json`, commit, and push to `main` to trigger automatic redeployment, then verify `v1.1.0` at the public URL.
-12. **Viewing execution logs:** Open the service **Deployments → View Logs** (Build Logs and Deploy/HTTP Logs) in the Railway Dashboard to verify startup and `GET /` request logs; capture the 6 screenshots for Section 6.
+12. **Viewing execution logs:** Open the service **Deployments → View Logs** (Build Logs and Deploy/HTTP Logs) in the Railway Dashboard to verify startup and `GET /` request logs; capture the 5 evidence screenshots for Section 6.

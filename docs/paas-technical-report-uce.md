@@ -228,7 +228,7 @@ Supabase is widely adopted by startups, AI engineering teams, and SaaS companies
 9. **Retrieving the public URL:** Copy the generated endpoint URL (`https://<project-ref>.supabase.co/functions/v1/hello-world`) from the CLI output or Supabase Dashboard (*Edge Functions*).
 10. **Verification of the application's operation:** Open the public URL in a browser (HTML view) and append `?format=json` to verify `Hello World!`, all 8 mandatory fields, and `v1.0.0`.
 11. **Application update through a source code change (`v1.0.0` → `v1.1.0`):** Edit `version: "v1.0.0"` to `"v1.1.0"` in `03-supabase/supabase/functions/hello-world/index.ts`, commit and push to `main`, redeploy with `supabase functions deploy hello-world --no-verify-jwt`, and verify `v1.1.0` at the public URL.
-12. **Viewing execution logs:** Open **Edge Functions → hello-world → Logs** in the Supabase Dashboard (or run `supabase functions logs hello-world`) to inspect invocation status codes (`200 OK`) and structured JSON request logs; capture the 6 screenshots for Section 6.
+12. **Viewing execution logs:** Open **Edge Functions → hello-world → Logs** in the Supabase Dashboard (or run `supabase functions logs hello-world`) to inspect invocation status codes (`200 OK`) and structured JSON request logs; capture the 5 evidence screenshots for Section 6.
 
 ### 4.4 Railway
 
@@ -285,7 +285,7 @@ Railway is used by startups, AI agent platforms, and engineering teams migrating
 9. **Retrieving the public URL:** Go to **Settings → Networking → Generate Domain** to obtain the public `*.up.railway.app` URL.
 10. **Verification of the application's operation:** Open the public URL in a browser and check `/health` and `/api/info` to confirm `Hello World!`, all 8 mandatory fields, and `v1.0.0`.
 11. **Application update through a source code change (`v1.0.0` → `v1.1.0`):** Edit `"version": "v1.0.0"` to `"v1.1.0"` in `04-railway/app-config.json`, commit, and push to `main` to trigger automatic redeployment, then verify `v1.1.0` at the public URL.
-12. **Viewing execution logs:** Open the service **Deployments → View Logs** (Build Logs and Deploy/HTTP Logs) in the Railway Dashboard to verify startup and `GET /` request logs; capture the 6 screenshots for Section 6.
+12. **Viewing execution logs:** Open the service **Deployments → View Logs** (Build Logs and Deploy/HTTP Logs) in the Railway Dashboard to verify startup and `GET /` request logs; capture the 5 evidence screenshots for Section 6.
 
 ### 4.5 Netlify
 
@@ -498,8 +498,8 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 |---|---|---|---|---|---|---|
 | DigitalOcean App Platform | [INSERT SCREENSHOT: DO deploy success] | [INSERT SCREENSHOT: DO public URL] | [INSERT SCREENSHOT: DO page with 8 fields v1.0.0] | [INSERT SCREENSHOT: DO commit diff v1.1.0] | [INSERT SCREENSHOT: DO redeploy] | [INSERT SCREENSHOT: DO v1.1.0 + logs] |
 | Vercel | [INSERT SCREENSHOT: Vercel deploy success] | [INSERT SCREENSHOT: Vercel public URL] | [INSERT SCREENSHOT: Vercel page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Vercel config.js change v1.1.0] | [INSERT SCREENSHOT: Vercel redeploy from main] | [INSERT SCREENSHOT: Vercel v1.1.0 + build logs] |
-| Supabase | [INSERT SCREENSHOT: Supabase function deploy success] | [INSERT SCREENSHOT: Supabase endpoint URL] | [INSERT SCREENSHOT: Supabase response with 8 fields v1.0.0] | [INSERT SCREENSHOT: Supabase code change v1.1.0] | [INSERT SCREENSHOT: Supabase redeploy] | [INSERT SCREENSHOT: Supabase v1.1.0 + logs] |
-| Railway | [INSERT SCREENSHOT: Railway deploy success] | [INSERT SCREENSHOT: Railway public URL] | [INSERT SCREENSHOT: Railway page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Railway commit diff v1.1.0] | [INSERT SCREENSHOT: Railway redeploy] | [INSERT SCREENSHOT: Railway v1.1.0 + logs] |
+| Supabase | ![Supabase deploy & endpoint](assets/evidence/03-supabase/01-supabase-deploy-details.png) | ![Supabase endpoint URL v1.0.0](assets/evidence/03-supabase/02-supabase-url-v1.0.0.jpg) | ![Supabase 8 fields v1.0.0](assets/evidence/03-supabase/02-supabase-url-v1.0.0.jpg) | ![Supabase diff v1.1.0](assets/evidence/03-supabase/03-supabase-diff-index-ts-v1.1.0.png) | ![Supabase redeploy v1.1.0](assets/evidence/03-supabase/04-supabase-url-v1.1.0.jpg) | ![Supabase logs](assets/evidence/03-supabase/05-supabase-logs.png) |
+| Railway | ![Railway deployments](assets/evidence/04-railway/01-railway-deployments-v1.0.0-y-v1.1.0.png) | ![Railway public URL v1.0.0](assets/evidence/04-railway/02-railway-url-8fields-v1.0.0.jpg) | ![Railway 8 fields v1.0.0](assets/evidence/04-railway/02-railway-url-8fields-v1.0.0.jpg) | ![Railway diff v1.1.0](assets/evidence/04-railway/03-railway-diff-app-config-v1.1.0.png) | ![Railway redeploy v1.1.0](assets/evidence/04-railway/04-railway-url-8fields-v1.1.0.jpg) | ![Railway logs](assets/evidence/04-railway/05-railway-deploy-logs-v1.1.0.png) |
 | Netlify | [INSERT SCREENSHOT: Netlify deploy success] | [INSERT SCREENSHOT: Netlify public URL] | [INSERT SCREENSHOT: Netlify page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Netlify commit diff v1.1.0] | [INSERT SCREENSHOT: Netlify redeploy] | [INSERT SCREENSHOT: Netlify v1.1.0 + deploy logs] |
 | Heroku | [INSERT SCREENSHOT: Heroku deploy success] | [INSERT SCREENSHOT: Heroku public URL] | [INSERT SCREENSHOT: Heroku page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Heroku commit diff v1.1.0] | [INSERT SCREENSHOT: Heroku subtree redeploy] | [INSERT SCREENSHOT: Heroku v1.1.0 + heroku logs] |
 | AWS Elastic Beanstalk | [INSERT SCREENSHOT: EB environment Green/Ok] | [INSERT SCREENSHOT: EB public CNAME] | [INSERT SCREENSHOT: EB page with 8 fields v1.0.0] | [INSERT SCREENSHOT: EB app-config.json change v1.1.0] | [INSERT SCREENSHOT: GitHub Actions + EB version update] | [INSERT SCREENSHOT: EB v1.1.0 + CloudWatch/Actions logs] |
@@ -511,9 +511,21 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 
 **Figure 2. Vercel.** [INSERT SCREENSHOT: successful Production deployment from `main`, `*.vercel.app` URL, page with all 8 fields at `v1.0.0`, `config.js` version change, automatic redeployment, page at `v1.1.0`, and build logs.]
 
-**Figure 3. Supabase.** [INSERT SCREENSHOT: Edge Function deployment, public endpoint, response with all 8 fields, source change, redeployment, updated response and logs.]
+**Figure 3. Supabase.** Edge Function deployment details and endpoint URL, public response with all 8 fields (`v1.0.0`), `index.ts` source change (`v1.0.0` → `v1.1.0`), redeployed `v1.1.0` response, and Edge Function invocation logs (`200 GET`).
 
-**Figure 4. Railway.** [INSERT SCREENSHOT: successful deployment, public URL, page with all 8 fields, source change, redeployment, updated page and logs.]
+![Supabase deploy and endpoint details](assets/evidence/03-supabase/01-supabase-deploy-details.png)
+![Supabase public URL and 8 fields v1.0.0](assets/evidence/03-supabase/02-supabase-url-v1.0.0.jpg)
+![Supabase source change v1.0.0 to v1.1.0](assets/evidence/03-supabase/03-supabase-diff-index-ts-v1.1.0.png)
+![Supabase public URL and 8 fields v1.1.0](assets/evidence/03-supabase/04-supabase-url-v1.1.0.jpg)
+![Supabase Edge Function invocation logs](assets/evidence/03-supabase/05-supabase-logs.png)
+
+**Figure 4. Railway.** Deployment history (`v1.0.0` and `v1.1.0`), public URL with all 8 fields (`v1.0.0`), `app-config.json` source change (`v1.0.0` → `v1.1.0`), redeployed `v1.1.0` page, and Railway Deploy Logs (`v1.1.0`).
+
+![Railway deployments history v1.0.0 and v1.1.0](assets/evidence/04-railway/01-railway-deployments-v1.0.0-y-v1.1.0.png)
+![Railway public URL and 8 fields v1.0.0](assets/evidence/04-railway/02-railway-url-8fields-v1.0.0.jpg)
+![Railway source change v1.0.0 to v1.1.0](assets/evidence/04-railway/03-railway-diff-app-config-v1.1.0.png)
+![Railway public URL and 8 fields v1.1.0](assets/evidence/04-railway/04-railway-url-8fields-v1.1.0.jpg)
+![Railway deploy logs v1.1.0](assets/evidence/04-railway/05-railway-deploy-logs-v1.1.0.png)
 
 **Figure 5. Netlify.** [INSERT SCREENSHOT: successful deployment, public URL, page with all 8 fields, source change, redeployment, updated page and deploy logs.]
 
@@ -701,8 +713,8 @@ Replace `[PENDING]` with the real single Production URL for each platform before
 |---|---|---|---|
 | DigitalOcean App Platform | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
 | Vercel | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields, `v1.0.0`/`v1.1.0` |
-| Supabase | [PENDING] | `curl -i [PENDING]` | `200 OK`, endpoint response with 8 fields |
-| Railway | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | `curl -i "https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world?format=json"` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
+| Railway | https://paas-hello-world-uce-production.up.railway.app | `curl -i https://paas-hello-world-uce-production.up.railway.app/api/info` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
 | Netlify | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
 | Heroku | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields (paid plan) |
 | AWS Elastic Beanstalk | [PENDING] | `curl -i [PENDING]/health && curl -i [PENDING]/api/info` | `200 OK`, `status: "UP"`, 8 fields, version |
