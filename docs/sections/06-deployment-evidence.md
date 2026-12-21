@@ -13,7 +13,7 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 | Netlify | [INSERT SCREENSHOT: Netlify deploy success] | [INSERT SCREENSHOT: Netlify public URL] | [INSERT SCREENSHOT: Netlify page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Netlify commit diff v1.1.0] | [INSERT SCREENSHOT: Netlify redeploy] | [INSERT SCREENSHOT: Netlify v1.1.0 + deploy logs] |
 | Heroku | [INSERT SCREENSHOT: Heroku deploy success] | [INSERT SCREENSHOT: Heroku public URL] | [INSERT SCREENSHOT: Heroku page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Heroku commit diff v1.1.0] | [INSERT SCREENSHOT: Heroku subtree redeploy] | [INSERT SCREENSHOT: Heroku v1.1.0 + heroku logs] |
 | AWS Elastic Beanstalk | [INSERT SCREENSHOT: EB environment Green/Ok] | [INSERT SCREENSHOT: EB public CNAME] | [INSERT SCREENSHOT: EB page with 8 fields v1.0.0] | [INSERT SCREENSHOT: EB app-config.json change v1.1.0] | [INSERT SCREENSHOT: GitHub Actions + EB version update] | [INSERT SCREENSHOT: EB v1.1.0 + CloudWatch/Actions logs] |
-| AWS Amplify | [INSERT SCREENSHOT: Amplify build success] | [INSERT SCREENSHOT: Amplify public URL] | [INSERT SCREENSHOT: Amplify page with 8 fields v1.0.0] | [INSERT SCREENSHOT: Amplify commit diff v1.1.0] | [INSERT SCREENSHOT: Amplify redeploy] | [INSERT SCREENSHOT: Amplify v1.1.0 + build logs] |
+| AWS Amplify | ![Amplify deploy success v1.0.0](assets/evidence/08-aws-amplify/01-amplify-deploy-success-v1.0.0.png) | ![Amplify public URL v1.0.0](assets/evidence/08-aws-amplify/02-amplify-public-url-8fields-v1.0.0.jpg) | ![Amplify 8 fields v1.0.0](assets/evidence/08-aws-amplify/02-amplify-public-url-8fields-v1.0.0.jpg) | ![Amplify diff v1.1.0](assets/evidence/08-aws-amplify/03-amplify-diff-v1.1.0.png) | ![Amplify redeploy v1.1.0](assets/evidence/08-aws-amplify/04-amplify-redeploy-success-v1.1.0.png) | ![Amplify v1.1.0](assets/evidence/08-aws-amplify/05-amplify-public-url-8fields-v1.1.0.jpg) ![Amplify access logs](assets/evidence/08-aws-amplify/06-amplify-access-logs.png) |
 
 ### 6.2 Detailed Captions
 
@@ -43,4 +43,11 @@ This section reserves one evidence frame for each of the six Section 5.4 validat
 
 **Figure 7. AWS Elastic Beanstalk.** [INSERT SCREENSHOT: GitHub Actions workflow success, single healthy EB environment, CNAME URL, page with all 8 fields at `v1.0.0`, `app-config.json` change, new EB application version, `/health` and `/api/info` at `v1.1.0`, CloudWatch/Actions logs.]
 
-**Figure 8. AWS Amplify.** [INSERT SCREENSHOT: successful build with `appRoot` subfolder, public URL, page with all 8 fields, source change, redeployment, updated page and build logs.]
+**Figure 8. AWS Amplify.** Production deployment (`fa8k9t14nn`, `v1.0.0`) from monorepo subfolder `08-aws-amplify`, public URL `https://paas-hello-world-uce.amplify.app` displaying all 8 mandatory fields (`v1.0.0`), GitHub commit `383b116` diff (`v1.0.0` → `v1.1.0`), automatic redeployment (`1l9kadax4k`, `v1.1.0`, Active), verified `v1.1.0` page, and CloudWatch access logs (`GET /app.js` 304, `GET /styles.css` 200).
+
+![Amplify deploy success v1.0.0](assets/evidence/08-aws-amplify/01-amplify-deploy-success-v1.0.0.png)
+![Amplify public URL and 8 fields v1.0.0](assets/evidence/08-aws-amplify/02-amplify-public-url-8fields-v1.0.0.jpg)
+![Amplify source change v1.0.0 to v1.1.0](assets/evidence/08-aws-amplify/03-amplify-diff-v1.1.0.png)
+![Amplify automatic redeployment v1.1.0](assets/evidence/08-aws-amplify/04-amplify-redeploy-success-v1.1.0.png)
+![Amplify public URL and 8 fields v1.1.0](assets/evidence/08-aws-amplify/05-amplify-public-url-8fields-v1.1.0.jpg)
+![Amplify CloudWatch access logs](assets/evidence/08-aws-amplify/06-amplify-access-logs.png)
