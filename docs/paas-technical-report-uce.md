@@ -514,7 +514,7 @@ The following table contains exactly one public URL per platform, all marked `[P
 
 | Platform | Public URL of "Hello World" | Deployment Status |
 |---|---|---|
-| DigitalOcean App Platform | [PENDING] | Ready for deployment (`01-digitalocean/`, static `v1.0.0`) |
+| DigitalOcean App Platform | https://octopus-app-levwf.ondigitalocean.app | Deployed (`01-digitalocean/`, static `v1.1.0`) |
 | Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
 | Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.1.0`) |
 | Railway | https://paas-hello-world-uce-production.up.railway.app | Deployed (`04-railway/`, Node.js `v1.1.0`) |
@@ -805,7 +805,7 @@ Replace `[PENDING]` with the real single Production URL for each platform before
 
 | Platform | URL | Command | Expected evidence |
 |---|---|---|---|
-| DigitalOcean App Platform | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| DigitalOcean App Platform | https://octopus-app-levwf.ondigitalocean.app | `curl -i https://octopus-app-levwf.ondigitalocean.app` | `HTTP/2 200`, `Hello World!`, 8 fields, `Group 5`, `v1.0.0` (verified) |
 | Vercel | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields, `v1.0.0`/`v1.1.0` |
 | Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | `curl -i "https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world?format=json"` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
 | Railway | https://paas-hello-world-uce-production.up.railway.app | `curl -i https://paas-hello-world-uce-production.up.railway.app/api/info` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |

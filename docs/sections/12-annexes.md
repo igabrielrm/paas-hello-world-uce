@@ -19,7 +19,7 @@ Replace `[PENDING]` with the real single Production URL for each platform before
 
 | Platform | URL | Command | Expected evidence |
 |---|---|---|---|
-| DigitalOcean App Platform | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields |
+| DigitalOcean App Platform | https://octopus-app-levwf.ondigitalocean.app | `curl -i https://octopus-app-levwf.ondigitalocean.app` | `HTTP/2 200`, `Hello World!`, 8 fields, `Group 5`, `v1.0.0` (verified) |
 | Vercel | [PENDING] | `curl -i [PENDING]` | `200 OK`, `Hello World!`, 8 fields, `v1.0.0`/`v1.1.0` |
 | Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | `curl -i "https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world?format=json"` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |
 | Railway | https://paas-hello-world-uce-production.up.railway.app | `curl -i https://paas-hello-world-uce-production.up.railway.app/api/info` | `HTTP/1.1 200 OK`, `Hello World!`, 8 fields, `Group 5`, `v1.1.0` (verified) |

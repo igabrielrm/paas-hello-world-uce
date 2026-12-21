@@ -6,7 +6,7 @@ The following table contains exactly one public URL per platform, all marked `[P
 
 | Platform | Public URL of "Hello World" | Deployment Status |
 |---|---|---|
-| DigitalOcean App Platform | [PENDING] | Ready for deployment (`01-digitalocean/`, static `v1.0.0`) |
+| DigitalOcean App Platform | https://octopus-app-levwf.ondigitalocean.app | Deployed (`01-digitalocean/`, static `v1.1.0`) |
 | Vercel | [PENDING] | Ready for deployment (`02-vercel/`) |
 | Supabase | https://hrsptoewalpapirffblr.supabase.co/functions/v1/hello-world | Deployed (`03-supabase/`, Edge Function `v1.1.0`) |
 | Railway | https://paas-hello-world-uce-production.up.railway.app | Deployed (`04-railway/`, Node.js `v1.1.0`) |
