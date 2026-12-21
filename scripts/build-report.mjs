@@ -240,7 +240,6 @@ const htmlBody = markdownToHtml(body)
   .replace(/\[INSERT SCREENSHOT: ([^\]]+)\]/g, '<div class="screenshot-slot">[INSERT SCREENSHOT: $1]</div>')
   .replace(/\[VERIFY OFFICIAL SOURCE\/DATA\]/g, '<span class="verify">[VERIFY OFFICIAL SOURCE/DATA]</span>')
   .replace(/\[VERIFY OFFICIAL CASE\/SOURCE\]/g, '<span class="verify">[VERIFY OFFICIAL CASE/SOURCE]</span>')
-  .replace(/\[GROUP_NUMBER\]/g, '<span class="pending">[GROUP_NUMBER]</span>')
   .replace(/\[PENDING\]/g, '<span class="pending">[PENDING]</span>')
   .replace(/\[TO COMPLETE[^]]*\]/g, '<span class="todo">$&</span>');
 
@@ -332,7 +331,7 @@ You are given a consolidated Markdown source for a university technical report. 
 9. Section 7 (Comparative Matrix, 18 criteria x 8 platforms) must be placed on a landscape-oriented page so the matrix is legible. Restore portrait orientation afterwards.
 10. In Section 6, convert every "[INSERT SCREENSHOT: ...]" placeholder into a real empty framed box with a dotted border, large enough to paste a screenshot inside Word. Do not invent screenshots.
 11. In Section 11, apply APA 7th edition hanging indent of 1.27 cm to each reference paragraph (class apa-ref).
-12. Keep all missing or unverified markers visible and highlighted for manual review: [GROUP_NUMBER], [PENDING], [TO COMPLETE], [VERIFY OFFICIAL SOURCE/DATA], [VERIFY OFFICIAL CASE/SOURCE], and [INSERT SCREENSHOT: ...]. Do not delete, guess, summarize, or replace them with invented data.
+12. Keep all missing or unverified markers visible and highlighted for manual review: [PENDING], [TO COMPLETE], [VERIFY OFFICIAL SOURCE/DATA], [VERIFY OFFICIAL CASE/SOURCE], and [INSERT SCREENSHOT: ...]. Do not delete, guess, summarize, or replace them with invented data. The group identifier is confirmed as Group 5.
 13. Do not mention Render anywhere. Heroku uses a paid plan only.
 14. Do not add, infer, or include secrets, credentials, tokens, passwords, Account IDs, or API keys.
 15. Preserve ALL consolidated content below without omitting, shortening, or summarizing any paragraph, table, list, reference, or placeholder.

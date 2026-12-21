@@ -39,7 +39,6 @@ MUTED = RGBColor(0x5B, 0x67, 0x76)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
 MARKERS = [
-    "[GROUP_NUMBER]",
     "[PENDING]",
     "[VERIFY OFFICIAL SOURCE/DATA]",
     "[VERIFY OFFICIAL CASE/SOURCE]",
@@ -291,7 +290,7 @@ def add_cover(doc) -> None:
     group = doc.add_paragraph()
     group.alignment = WD_ALIGN_PARAGRAPH.CENTER
     group.paragraph_format.space_before = Pt(20)
-    format_marker_runs(group, "Group: [GROUP_NUMBER]")
+    format_marker_runs(group, "Group: 5")
     for r in group.runs:
         r.font.size = Pt(12)
         r.font.color.rgb = SLATE

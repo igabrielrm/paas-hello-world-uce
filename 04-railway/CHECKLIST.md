@@ -5,7 +5,7 @@
 - [ ] `Central University of Ecuador (Universidad Central del Ecuador)`
 - [ ] `Degree in Information Systems Engineering`
 - [ ] `Subject: Web Programming`
-- [ ] `[GROUP_NUMBER]` (use the shared placeholder/value)
+- [x] Group 5 (confirmed group identifier)
 - [ ] Full names of all 5 members
 - [ ] Exact platform name: `Railway`
 - [ ] Application version: `v1.0.0` (editable in one line to `v1.1.0`)

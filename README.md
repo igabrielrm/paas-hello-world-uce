@@ -8,7 +8,7 @@
 - **Subject:** Web Programming
 - **Semester / Course / Academic Period:** Seventh | SI7-001 | 2026-2027
 - **Professor:** Eng. Juan Pablo Guevara Gordillo, MSc.
-- **Group:** [GROUP_NUMBER]
+- **Group:** Group 5
 - **Location / Submission Date:** Quito, Ecuador | Monday, December 21, 2026 (16:00 ECT)
 
 ## Assignment Objective

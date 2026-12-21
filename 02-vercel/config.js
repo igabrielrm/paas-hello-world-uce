@@ -10,7 +10,7 @@ const APP_CONFIG = {
   university: "Central University of Ecuador (Universidad Central del Ecuador)",
   career: "Information Systems Engineering",
   subject: "Web Programming",
-  group: "[GROUP_NUMBER]",
+  group: "Group 5",
   members: [
     "Sebastián Ismael Escuntar Magno",
     "Ioshua Gabriel Rosero Montaño",
@@ -19,6 +19,6 @@ const APP_CONFIG = {
     "Fernando Santiago Lincango Callatasig"
   ],
   platform: "Vercel",
-  version: "v1.1.0",
+  version: "v1.0.0",
   lastUpdated: "December 21, 2026"
 };

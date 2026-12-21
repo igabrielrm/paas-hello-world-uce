@@ -6,7 +6,7 @@
 
 <h1 class="cover-title">Technical Report:<br />Research, Implementation, and Deployment of Web Applications Using Platform as a Service (PaaS)</h1>
 
-<p class="cover-group">Group: [GROUP_NUMBER]</p>
+<p class="cover-group">Group: 5</p>
 
 <table class="cover-meta">
   <tbody>

@@ -76,7 +76,7 @@
 <p class="cover-faculty">Faculty of Engineering and Applied Sciences</p>
 <p class="cover-degree">Degree in Information Systems Engineering</p>
 <h1 class="cover-title">Technical Report:<br />Research, Implementation, and Deployment of Web Applications Using Platform as a Service (PaaS)</h1>
-<p class="cover-group">Group: <span class="pending">[GROUP_NUMBER]</span></p>
+<p class="cover-group">Group: 5</p>
 <table class="cover-meta">
 <tbody>
 <tr><th>Subject</th><td>Web Programming</td></tr>
@@ -100,7 +100,7 @@
 <h2 id="1-introduction">1. Introduction</h2>
 <p>This report documents the research, implementation, and deployment of a minimal &quot;Hello World&quot; web application on eight cloud platforms, with emphasis on the Platform as a Service (PaaS) model. It was developed for the <em>Web Programming</em> course (SI7-001, Seventh Semester, academic period 2026-2027) at the Central University of Ecuador (Universidad Central del Ecuador), Faculty of Engineering and Applied Sciences.</p>
 <p>The assignment requires each group to investigate eight platforms, deploy one functional application per platform, and demonstrate a complete validation cycle: successful deployment, public access, display of the required information, a source-code change, redeployment, and verification of the change. A single deployment environment per platform (<code>main</code> / Production) is used for this delivery.</p>
-<p>The report is organized into 13 sections: institutional cover, introduction, objectives, conceptual framework, research on the eight platforms, implementation and deployment, graphical evidence, comparative matrix, final-project platform selection, conclusions, recommendations, references, and annexes. Official technical documentation is prioritized in the references, and all missing or unverified data are explicitly marked with <code><span class="pending">[GROUP_NUMBER]</span></code>, <code><span class="pending">[PENDING]</span></code>, <code>[TO COMPLETE]</code>, or <code><span class="verify">[VERIFY OFFICIAL SOURCE/DATA]</span></code> rather than invented.</p>
+<p>The report is organized into 13 sections: institutional cover, introduction, objectives, conceptual framework, research on the eight platforms, implementation and deployment, graphical evidence, comparative matrix, final-project platform selection, conclusions, recommendations, references, and annexes. Official technical documentation is prioritized in the references, and all missing or unverified data are explicitly marked with <code><span class="pending">[PENDING]</span></code>, <code>[TO COMPLETE]</code>, or <code><span class="verify">[VERIFY OFFICIAL SOURCE/DATA]</span></code> rather than invented. The group identifier is confirmed as Group 5.</p>
 <p>Two applications were written from scratch for this monorepo: a zero-dependency static site for Vercel (<code>02-vercel/</code>) and a zero-dependency Node.js HTTP server for AWS Elastic Beanstalk (<code>07-aws-elastic-beanstalk/</code>). Both display the eight mandatory fields in English and keep the version in a single editable source so the update/redeployment validation can be performed by changing <code>v1.0.0</code> to <code>v1.1.0</code>.</p>
 <h2 id="2-objectives">2. Objectives</h2>
 <h3 id="2-1-general-objective">2.1 General Objective</h3>
@@ -431,7 +431,7 @@
 <p>All conclusions must be reconciled with the final comparative matrix and the verified public URLs before submission.</p>
 <h2 id="10-recommendations">10. Recommendations</h2>
 <ol>
-<li>Replace every <code><span class="pending">[GROUP_NUMBER]</span></code> placeholder with the confirmed group identifier before submission; keep a single constant per app and update <code>shared/group-data.json</code> first.</li>
+<li>The group identifier is confirmed as Group 5 and is already applied in <code>shared/group-data.json</code>, both applications, and the report. Keep the value consistent if any file is regenerated.</li>
 <li>Replace every <code><span class="pending">[PENDING]</span></code> public URL with the verified Production URL and check all eight links immediately before the deadline (Monday, December 21, 2026, 16:00 ECT).</li>
 <li>Complete the six <code>[TO COMPLETE]</code> platform research files and the remaining columns of the 18 × 8 comparative matrix with official sources only.</li>
 <li>Verify real use cases and current pricing/limits from official documentation; keep <code><span class="verify">[VERIFY OFFICIAL SOURCE/DATA]</span></code> visible until confirmation.</li>
@@ -498,7 +498,7 @@ grep -RE &quot;AK&quot;&quot;IA|gh&quot;&quot;p_|ey&quot;&quot;J|AWS_SECRET&quot
 git status
 git ls-files | grep -i &quot;docx\|referencias&quot; || true</code></pre>
 <h3 id="annex-d-placeholder-legend">Annex D — Placeholder Legend</h3>
-<table><thead><tr><th>Marker</th><th>Meaning</th></tr></thead><tbody><tr><td><code><span class="pending">[GROUP_NUMBER]</span></code></td><td>Confirmed group identifier pending; replace everywhere.</td></tr><tr><td><code><span class="pending">[PENDING]</span></code></td><td>Public URL or deployment status not yet generated.</td></tr><tr><td><code>[TO COMPLETE]</code></td><td>Section owned by a teammate and not yet finalized.</td></tr><tr><td><code><span class="verify">[VERIFY OFFICIAL SOURCE/DATA]</span></code></td><td>Current pricing, quotas, URLs, or case studies must be confirmed from official sources.</td></tr><tr><td><code><div class="screenshot-slot">[INSERT SCREENSHOT: ...]</div></code></td><td>Real evidence slot to be replaced by a capture from this assignment.</td></tr></tbody></table>
+<table><thead><tr><th>Marker</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Group 5</code></td><td>Confirmed group identifier (already applied).</td></tr><tr><td><code><span class="pending">[PENDING]</span></code></td><td>Public URL or deployment status not yet generated.</td></tr><tr><td><code>[TO COMPLETE]</code></td><td>Section owned by a teammate and not yet finalized.</td></tr><tr><td><code><span class="verify">[VERIFY OFFICIAL SOURCE/DATA]</span></code></td><td>Current pricing, quotas, URLs, or case studies must be confirmed from official sources.</td></tr><tr><td><code><div class="screenshot-slot">[INSERT SCREENSHOT: ...]</div></code></td><td>Real evidence slot to be replaced by a capture from this assignment.</td></tr></tbody></table>
   </main>
 </body>
 </html>

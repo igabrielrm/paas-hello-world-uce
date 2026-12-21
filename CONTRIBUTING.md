@@ -49,6 +49,6 @@ This repository is a monorepo for the PaaS group assignment. Each member owns sp
 
 - English only inside the monorepo content (except official proper names).
 - One single deployment environment per platform (`main` / Production).
-- Keep all 8 mandatory fields visible and keep `v1.0.0` easy to bump to `v1.1.0` for the update/redeployment validation.
+- Keep all 8 mandatory fields visible (confirmed group: Group 5) and keep `v1.0.0` easy to bump to `v1.1.0` for the update/redeployment validation.
 - No Render mention as a Heroku alternative (Heroku paid plan is used).
 - Do not commit `referencias/`, `.docx` files, secrets, or generated credentials.

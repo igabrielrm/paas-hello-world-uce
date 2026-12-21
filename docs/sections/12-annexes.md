@@ -57,7 +57,7 @@ git ls-files | grep -i "docx\|referencias" || true
 
 | Marker | Meaning |
 |---|---|
-| `[GROUP_NUMBER]` | Confirmed group identifier pending; replace everywhere. |
+| `Group 5` | Confirmed group identifier (already applied). |
 | `[PENDING]` | Public URL or deployment status not yet generated. |
 | `[TO COMPLETE]` | Section owned by a teammate and not yet finalized. |
 | `[VERIFY OFFICIAL SOURCE/DATA]` | Current pricing, quotas, URLs, or case studies must be confirmed from official sources. |

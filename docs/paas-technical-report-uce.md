@@ -8,7 +8,7 @@
 
 <h1 class="cover-title">Technical Report:<br />Research, Implementation, and Deployment of Web Applications Using Platform as a Service (PaaS)</h1>
 
-<p class="cover-group">Group: [GROUP_NUMBER]</p>
+<p class="cover-group">Group: 5</p>
 
 <table class="cover-meta">
   <tbody>
@@ -39,7 +39,7 @@ This report documents the research, implementation, and deployment of a minimal 
 
 The assignment requires each group to investigate eight platforms, deploy one functional application per platform, and demonstrate a complete validation cycle: successful deployment, public access, display of the required information, a source-code change, redeployment, and verification of the change. A single deployment environment per platform (`main` / Production) is used for this delivery.
 
-The report is organized into 13 sections: institutional cover, introduction, objectives, conceptual framework, research on the eight platforms, implementation and deployment, graphical evidence, comparative matrix, final-project platform selection, conclusions, recommendations, references, and annexes. Official technical documentation is prioritized in the references, and all missing or unverified data are explicitly marked with `[GROUP_NUMBER]`, `[PENDING]`, `[TO COMPLETE]`, or `[VERIFY OFFICIAL SOURCE/DATA]` rather than invented.
+The report is organized into 13 sections: institutional cover, introduction, objectives, conceptual framework, research on the eight platforms, implementation and deployment, graphical evidence, comparative matrix, final-project platform selection, conclusions, recommendations, references, and annexes. Official technical documentation is prioritized in the references, and all missing or unverified data are explicitly marked with `[PENDING]`, `[TO COMPLETE]`, or `[VERIFY OFFICIAL SOURCE/DATA]` rather than invented. The group identifier is confirmed as Group 5.
 
 Two applications were written from scratch for this monorepo: a zero-dependency static site for Vercel (`02-vercel/`) and a zero-dependency Node.js HTTP server for AWS Elastic Beanstalk (`07-aws-elastic-beanstalk/`). Both display the eight mandatory fields in English and keep the version in a single editable source so the update/redeployment validation can be performed by changing `v1.0.0` to `v1.1.0`.
 
@@ -542,7 +542,7 @@ All conclusions must be reconciled with the final comparative matrix and the ver
 
 ## 10. Recommendations
 
-1. Replace every `[GROUP_NUMBER]` placeholder with the confirmed group identifier before submission; keep a single constant per app and update `shared/group-data.json` first.
+1. The group identifier is confirmed as Group 5 and is already applied in `shared/group-data.json`, both applications, and the report. Keep the value consistent if any file is regenerated.
 2. Replace every `[PENDING]` public URL with the verified Production URL and check all eight links immediately before the deadline (Monday, December 21, 2026, 16:00 ECT).
 3. Complete the six `[TO COMPLETE]` platform research files and the remaining columns of the 18 × 8 comparative matrix with official sources only.
 4. Verify real use cases and current pricing/limits from official documentation; keep `[VERIFY OFFICIAL SOURCE/DATA]` visible until confirmation.
@@ -666,7 +666,7 @@ git ls-files | grep -i "docx\|referencias" || true
 
 | Marker | Meaning |
 |---|---|
-| `[GROUP_NUMBER]` | Confirmed group identifier pending; replace everywhere. |
+| `Group 5` | Confirmed group identifier (already applied). |
 | `[PENDING]` | Public URL or deployment status not yet generated. |
 | `[TO COMPLETE]` | Section owned by a teammate and not yet finalized. |
 | `[VERIFY OFFICIAL SOURCE/DATA]` | Current pricing, quotas, URLs, or case studies must be confirmed from official sources. |

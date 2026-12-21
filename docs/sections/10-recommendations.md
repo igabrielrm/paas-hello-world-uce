@@ -1,6 +1,6 @@
 ## 10. Recommendations
 
-1. Replace every `[GROUP_NUMBER]` placeholder with the confirmed group identifier before submission; keep a single constant per app and update `shared/group-data.json` first.
+1. The group identifier is confirmed as Group 5 and is already applied in `shared/group-data.json`, both applications, and the report. Keep the value consistent if any file is regenerated.
 2. Replace every `[PENDING]` public URL with the verified Production URL and check all eight links immediately before the deadline (Monday, December 21, 2026, 16:00 ECT).
 3. Complete the six `[TO COMPLETE]` platform research files and the remaining columns of the 18 × 8 comparative matrix with official sources only.
 4. Verify real use cases and current pricing/limits from official documentation; keep `[VERIFY OFFICIAL SOURCE/DATA]` visible until confirmation.

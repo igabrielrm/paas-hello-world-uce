@@ -5,7 +5,7 @@
 - [x] `Central University of Ecuador (Universidad Central del Ecuador)`
 - [x] `Degree in Information Systems Engineering` (displayed as `Information Systems Engineering`)
 - [x] `Subject: Web Programming`
-- [x] `[GROUP_NUMBER]` (single placeholder, replace when confirmed)
+- [x] Group 5 (confirmed group identifier)
 - [x] Full names of all 5 members
 - [x] Exact platform name: `AWS Elastic Beanstalk`
 - [x] Application version: `v1.0.0` (single line in `app-config.json`)
