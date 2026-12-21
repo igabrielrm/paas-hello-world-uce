@@ -2,7 +2,8 @@
 
 **Responsible:** Brayann Rodrigo Sango Pilapaña  
 **Platform:** Railway  
-**Status:** Pending (to be completed by the responsible member)
+**Status:** Deployed (`v1.0.0`)  
+**Public URL:** https://paas-hello-world-uce-production.up.railway.app
 
 ## Goal
 Deploy a minimal "Hello World" application that displays the 8 mandatory fields (see `../shared/group-data.json`) using a **single Production environment**.
